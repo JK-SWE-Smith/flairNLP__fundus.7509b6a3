@@ -258,7 +258,7 @@ class BaseParser(ABC):
 
     @property
     def registered(self) -> RegisteredFunctionCollection[RegisteredFunction]:
-        return RegisteredFunctionCollection(*self._sorted_registered_functions)
+        return RegisteredFunctionCollection(self._sorted_registered_functions)
 
     @property
     def registered_attributes(self) -> AttributeCollection:
