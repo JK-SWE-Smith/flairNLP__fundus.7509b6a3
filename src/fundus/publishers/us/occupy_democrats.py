@@ -27,8 +27,9 @@ class OccupyDemocratsParser(ParserProxy):
             return body
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.ld.bf_search("Person"))
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self.precomputed.meta.get("author"))
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
