@@ -348,7 +348,7 @@ class _ParserCache:
         effective_timestamp: Optional[date] = None
         if timestamp:
             for timeframe_date in reversed(self._deprecation_timeframes):
-                if timeframe_date <= timestamp:
+                if timeframe_date < timestamp:
                     effective_timestamp = timeframe_date
                     break
         if effective_timestamp not in self._instances:
