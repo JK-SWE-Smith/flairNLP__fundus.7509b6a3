@@ -182,12 +182,6 @@ class EventDict:
             event: The name of the event to register.
             key: Thread ID, alias, or None (defaults to the current thread).
         """
-        with self._lock:
-            if isinstance(key, str) and key not in self._aliases:
-                self._alias(key)
-            if event not in self._events[(resolved := self._resolve(key))]:
-                self._events[resolved][event] = self._event_factory(event)
-                logger.debug(f"Registered event {event!r} for {self._pretty_resolve(key)}")
 
     def set_event(self, event: str, key: Union[int, str, None] = None):
         """
@@ -246,16 +240,7 @@ class EventDict:
             event: The event name to clear. If None, all events are cleared.
         """
         with self._lock:
-            if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.clear_event(name, ident)
-            else:
-                if event in self._futures:
-                    self._futures.remove(event)
-
-                for ident in self._events:
-                    self.clear_event(event, ident)
+            pass
 
     def is_event_set(self, event: str, key: Union[int, str, None] = None) -> bool:
         """
