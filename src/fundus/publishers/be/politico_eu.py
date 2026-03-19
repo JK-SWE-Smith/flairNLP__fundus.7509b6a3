@@ -43,7 +43,6 @@ class PoliticoEuParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            keywords_string = self.precomputed.meta.get("keywords")
 
             if keywords_string is None:
                 return []
@@ -51,12 +50,6 @@ class PoliticoEuParser(ParserProxy):
             return keywords_string.split(",")
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                upper_boundary_selector=CSSSelector("article"),
-                image_selector=CSSSelector("figure img"),
-                paragraph_selector=self._paragraph_selector,
-                caption_selector=XPath("./ancestor::figure//div[contains(@class, 'figcaption__inner')]"),
-                author_selector=re.compile(r"\|(?P<credits>.*)$"),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc, self.precomputed.ld.bf_search("image"))
