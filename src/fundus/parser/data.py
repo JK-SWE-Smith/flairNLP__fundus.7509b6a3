@@ -265,17 +265,6 @@ class LinkedDataMapping:
                 return _sentinel
             else:
                 new: List[Dict[str, Any]] = []
-                for node in nodes:
-                    if isinstance(node, list):
-                        new.extend(node)
-                        continue
-                    elif (value := node.get(key, _sentinel)) is not _sentinel:
-                        return value
-
-                    nested_dicts: Iterable[Dict[str, Any]] = filter(
-                        lambda obj: isinstance(obj, dict), more_itertools.collapse(node.values(), base_type=dict)
-                    )
-                    new.extend(nested_dicts)
 
                 if not new:
                     return _sentinel
