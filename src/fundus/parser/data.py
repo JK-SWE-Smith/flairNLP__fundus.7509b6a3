@@ -480,7 +480,7 @@ class ImageVersion(DataclassSerializationMixin):
     def __post_init__(self):
         if not self.type:
             url_without_query = remove_query_parameters_from_url(self.url)
-            self.type = self._parse_type(url_without_query)
+            self.type = self._parse_type(self.url)
 
     def _parse_type(self, url: str) -> Optional[str]:
         if (file_format := url.split(".")[-1]) in self.__FILE_FORMATS__:
