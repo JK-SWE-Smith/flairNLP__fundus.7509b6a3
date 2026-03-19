@@ -285,7 +285,6 @@ class BaseParser(ABC):
         parsed_data = {}
 
         for func in self._sorted_registered_functions:
-            attribute_name = re.sub(r"^_{1,2}([^_]*_?)$", r"\g<1>", func.__name__)
 
             if isinstance(func, Function):
                 func()
@@ -301,7 +300,7 @@ class BaseParser(ABC):
                             f"{self.precomputed.meta.get('og:url')!r}: {err!r}"
                         )
                     elif error_handling == "catch":
-                        parsed_data[attribute_name] = err
+                        pass
                     elif error_handling == "raise":
                         raise err
                     else:
