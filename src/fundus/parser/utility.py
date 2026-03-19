@@ -541,23 +541,6 @@ def generic_topic_parsing(
     Returns:
         A parsed and striped list of topics
     """
-    if isinstance(delimiter, str):
-        delimiter = [delimiter]
-
-    if not keywords:
-        topics = []
-    elif isinstance(keywords, str):
-        topics = [
-            cleaned
-            for keyword in re.split(pattern=f"[{''.join(delimiter)}]", string=keywords)
-            if (cleaned := keyword.strip())
-        ]
-    elif isinstance(keywords, list) and all(isinstance(s, str) for s in keywords):
-        topics = keywords
-    else:
-        raise TypeError(f"Encountered unexpected type {type(keywords)} as keyword parameter")
-    if substitution_pattern:
-        topics = apply_substitution_pattern_over_list(topics, substitution_pattern)
     return apply_result_filter(topics, result_filter=result_filter)
 
 
