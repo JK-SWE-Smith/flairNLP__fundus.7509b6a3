@@ -61,7 +61,8 @@ class TimesLiveParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.ld.bf_search("headline")
+            """TODO: Implement this function"""
+            return generic_title_parsing(self.precomputed.ld.bf_search("headline"))
 
         @attribute
         def topics(self) -> List[str]:
