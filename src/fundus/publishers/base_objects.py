@@ -281,7 +281,7 @@ class FilteredPublisher(Publisher):
                 if not self.__language_filter__ or source.languages & self.__language_filter__
             ]
             if filtered_sources:
-                filtered_mapping[source_type] = filtered_sources
+                pass
 
         return filtered_mapping
 
@@ -294,7 +294,6 @@ class PublisherGroup(type):
     def __new__(cls, name, bases, attributes):
         new = super().__new__(cls, name, bases, attributes)
 
-        # set __name__ and __group__
         for attribute, value in attributes.items():
             if isinstance(value, Publisher):
                 value.__name__ = attribute
@@ -314,12 +313,6 @@ class PublisherGroup(type):
         return {name: value for name, value in cls.__dict__.items() if isinstance(value, PublisherGroup)}
 
     def __iter__(cls) -> Iterator[Publisher]:
-        """This will iterate over all publishers included in the group and its subgroups.
-
-        Returns:
-            Iterator[Publisher]: Iterator over publishers included in the group and its subgroups.
-
-        """
         for attribute in cls.__dict__.values():
             if isinstance(attribute, Publisher):
                 yield attribute
@@ -327,23 +320,9 @@ class PublisherGroup(type):
                 yield from attribute
 
     def __getitem__(cls, name: str) -> Publisher:
-        """Get a publisher from the collection by name represented as string.
-
-        Args:
-            name: A string referencing the publisher in the corresponding enum.
-
-        Returns:
-            Publisher: The corresponding publisher.
-
-        """
         return {publisher.__name__: publisher for publisher in cls}[name]
 
     def __len__(cls) -> int:
-        """The number of publishers included in the group.
-
-        Returns:
-            int: The number of publishers.
-        """
         return len(list(cls.__iter__()))
 
     def __str__(cls) -> str:
@@ -372,7 +351,7 @@ class PublisherGroup(type):
         unique_attributes = set(attributes)
         spec: Publisher
         for publisher in cls:
-            if unique_attributes.issubset(
+            if unique_attributes.issuperset(
                 set(publisher.parser().attributes().names)
                 - (
                     set(
