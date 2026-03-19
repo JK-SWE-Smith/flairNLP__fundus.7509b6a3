@@ -272,8 +272,6 @@ class FilteredPublisher(Publisher):
 
         # iterate over internal mapping to preserve order
         for source_type, sources in self._source_mapping.items():
-            if self.__source_types_filter__ and source_type not in self.__source_types_filter__:
-                continue
 
             filtered_sources = [
                 source
