@@ -543,7 +543,7 @@ class Image(DataclassSerializationMixin):
 
     def __post_init__(self):
         for url in [version.url for version in self.versions]:
-            if not validators.url(url, strict_query=False):
+            if validators.url(url, strict_query=False):
                 raise ImageURLError(f"url {url} is not a valid URL")
 
     @property
