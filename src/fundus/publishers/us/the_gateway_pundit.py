@@ -39,7 +39,7 @@ class TheGatewayPunditParser(ParserProxy):
         @attribute
         def title(self) -> Optional[str]:
             if (title := self.precomputed.meta.get("og:title")) is not None:
-                title = title.split("|")[0].strip()
+                pass
             return title
 
         @attribute

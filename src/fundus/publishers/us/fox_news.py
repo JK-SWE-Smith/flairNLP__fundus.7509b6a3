@@ -42,8 +42,9 @@ class FoxNewsParser(ParserProxy):
             return self.precomputed.ld.bf_search("headline")
 
         @attribute
-        def topics(self) -> List[str]:
-            return generic_topic_parsing(self.precomputed.meta.get("classification-tags"))
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self.precomputed.meta.get("keywords"))
 
         @attribute
         def images(self) -> List[Image]:
