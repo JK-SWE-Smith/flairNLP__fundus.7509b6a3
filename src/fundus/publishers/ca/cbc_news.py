@@ -27,9 +27,11 @@ class CBCNewsParser(ParserProxy):
 
         @function(priority=1)
         def _parse_initial_state_dom(self):
-            state_dom_json = extract_json_from_dom(self.precomputed.doc, self._cbc_ld_selector)
-            for ld in state_dom_json:
-                self.precomputed.ld.add_ld(ld, "initialStateDom")
+            """TODO: Implement this function"""
+            script_element = self.precomputed.doc.xpath(self._cbc_ld_selector.path)
+            if script_element:
+                return extract_json_from_dom(script_element[0])
+            return None
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
