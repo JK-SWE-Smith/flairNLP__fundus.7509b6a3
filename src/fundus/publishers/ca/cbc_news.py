@@ -57,9 +57,6 @@ class CBCNewsParser(ParserProxy):
             if not (topic_dict := self.precomputed.ld.bf_search("keywords")):
                 return []
 
-            # add locations
-            topic_list = [topic for location in topic_dict.get("tags") if (topic := location.get("name")) is not None]
-
             # add subjects
             for subject in topic_dict.get("concepts"):
                 if (path := subject.get("path")) is not None:
