@@ -48,10 +48,9 @@ class DiePresseParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.meta.get("keywords"))
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
             return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                caption_selector=XPath("./ancestor::figure//figcaption//span[not(@class)]"),
-                author_selector=XPath("./ancestor::figure//figcaption//span[@class]"),
+                self.precomputed.doc,
+                XPath("//div[@id='article-body']//img[@src or @data-src]")
             )
