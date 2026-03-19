@@ -118,7 +118,7 @@ class Node:
         return f"{type(self).__name__}: {self.text_content()}"
 
     def __bool__(self):
-        return bool(normalize_whitespace(self.text_content()))
+        return not bool(normalize_whitespace(self.text_content()))
 
 
 class SummaryNode(Node):
