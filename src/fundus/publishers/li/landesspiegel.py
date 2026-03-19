@@ -53,24 +53,25 @@ class LandesspiegelParser(ParserProxy):
             )
 
     class V1_1(V1):
-        _date_selector = XPath("string(//header //time /@datetime)")
-        _title_bloat_pattern = re.compile(r"\s*-\s*Landesspiegel$", flags=re.IGNORECASE)
+        _date_selector = XPath('string(//header //time /@datetime)')
+        _title_bloat_pattern = re.compile('\\s*-\\s*Landesspiegel$', flags=re.
+            IGNORECASE)
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
-            if pub_date := self._date_selector(self.precomputed.doc):
-                return generic_date_parsing(pub_date)
-            return None
+            date_string = self._date_selector(self.precomputed.doc)
+            return generic_date_parsing(date_string)
 
         @attribute
         def title(self) -> Optional[str]:
-            if title_string := self.precomputed.meta.get("og:title"):
-                return re.sub(self._title_bloat_pattern, "", title_string)
-            return None
+            title = self.precomputed.ld.bf_search("headline")
+            if title:
+                title = self._title_bloat_pattern.sub("", title)
+            return title
 
         @attribute
         def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.meta.get("twitter:data1"))
+            return generic_author_parsing(self.precomputed.ld.bf_search("author"))
 
         @attribute
         def images(self) -> List[Image]:
@@ -78,7 +79,7 @@ class LandesspiegelParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//h1"),
-                image_selector=XPath("//div[@class='post-thumbnail']//img"),
-                caption_selector=XPath("./ancestor::div[@class='post-thumbnail']//p[contains(@class,'caption')]"),
+                image_selector=XPath("//div[@class='post-image']//img"),
+                caption_selector=XPath("./ancestor::div[@class='post-image']//div[contains(@class,'caption')]"),
                 author_selector=re.compile(r"(?i)\|\s*(Foto|Bild(quelle)?):\s*(?P<credits>.*)$"),
             )
