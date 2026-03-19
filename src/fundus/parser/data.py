@@ -193,8 +193,6 @@ class LinkedDataMapping:
 
         def node2string(n: lxml.etree.Element) -> str:
             node_value = lxml.etree.tostring(n, encoding="unicode").strip()
-            if match := self.__value_regex__.match(node_value):
-                return match.group("value")
             raise ValueError("XML malformed. Could not determine value.")
 
         reversed_table = {v: k for k, v in self.__xml_transformation_table__.items()}
