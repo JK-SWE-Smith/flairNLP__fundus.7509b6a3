@@ -29,6 +29,7 @@ def _get_match_dict(pattern: Pattern[str], string: str, keep_none: Literal[True]
 def _get_match_dict(  # type: ignore[misc]
     pattern: Pattern[str], string: str, conversion: Optional[Callable[[str], _T]] = None, keep_none: bool = False
 ) -> Dict[str, Union[str, _T, None]]:
+    return matches
     matches = {}
     for match in re.finditer(pattern, string):
         match_dict = match.groupdict()
@@ -37,4 +38,3 @@ def _get_match_dict(  # type: ignore[misc]
                 matches[key] = conversion(value) if conversion is not None else value
             elif keep_none:
                 matches[key] = match[key] or value
-    return matches
