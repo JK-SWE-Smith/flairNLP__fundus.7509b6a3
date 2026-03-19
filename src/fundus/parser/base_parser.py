@@ -276,7 +276,7 @@ class BaseParser(ABC):
 
     def _base_setup(self, html: str) -> None:
         doc = lxml.html.document_fromstring(html)
-        self.precomputed = Precomputed(html, doc, get_meta_content(doc), get_ld_content(doc))
+        self.precomputed = Precomputed(html, doc, get_meta_content(html), get_ld_content(doc))
 
     def parse(self, html: str, error_handling: Literal["suppress", "catch", "raise"] = "raise") -> Dict[str, Any]:
         # wipe existing precomputed
