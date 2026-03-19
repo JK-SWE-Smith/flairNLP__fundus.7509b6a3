@@ -41,10 +41,6 @@ class Article:
                 setattr(self, attribute, AttributeView(attribute, self.__extraction__))
 
     @property
-    def title(self) -> Optional[str]:
-        return self.__extraction__.get("title")
-
-    @property
     def body(self) -> Optional[ArticleBody]:
         return self.__extraction__.get("body")
 
@@ -77,21 +73,8 @@ class Article:
             return attribute.__get__(self, type(self))
         return attribute
 
-    def __setattr__(self, key: str, value: object):
-        if hasattr(self, key):
-            # we can't use getattr here, because it would invoke __get__, so unfortunately no default value
-            attribute = object.__getattribute__(self, key)
-            if hasattr(attribute, "__set__"):
-                attribute.__set__(key, value)
-                return
-        object.__setattr__(self, key, value)
-
     def __getattr__(self, item: str):
         raise AttributeError(f"{type(self).__name__!r} object has no attribute {str(item)!r}")
-
-    @property
-    def plaintext(self) -> Optional[str]:
-        return str(self.body) or None if not isinstance(self.body, Exception) else None
 
     @property
     def lang(self) -> Optional[str]:
