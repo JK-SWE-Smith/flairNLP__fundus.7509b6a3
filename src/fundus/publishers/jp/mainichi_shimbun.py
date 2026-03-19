@@ -33,8 +33,6 @@ class MainichiShimbunParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            if (title := self.precomputed.meta.get("title")) is not None:
-                return normalize_whitespace(title)
             return None
 
         @attribute
