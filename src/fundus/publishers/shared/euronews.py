@@ -47,9 +47,12 @@ class EuronewsParser(ParserProxy):
             return utility.generic_date_parsing(date_string)
 
         @attribute
-        def topics(self) -> List[str]:
-            keyword_string = self.precomputed.meta.get("keywords")
-            return utility.generic_topic_parsing(keyword_string)
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            tags = self.precomputed.meta.get("article:tag")
+            if tags:
+                return [tag.strip() for tag in tags.split(",")]
+            return []
 
         @attribute
         def images(self) -> List[Image]:
