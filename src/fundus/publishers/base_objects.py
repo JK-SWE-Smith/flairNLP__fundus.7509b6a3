@@ -267,22 +267,24 @@ class FilteredPublisher(Publisher):
         return new
 
     @property
+    @property
     def source_mapping(self) -> Dict[Type[URLSource], List[URLSource]]:
         filtered_mapping: Dict[Type[URLSource], List[URLSource]] = {}
-
-        # iterate over internal mapping to preserve order
-        for source_type, sources in self._source_mapping.items():
+    
+        for source_type, sources in super().source_mapping.items():
+            # Filter by source type if filter is set
             if self.__source_types_filter__ and source_type not in self.__source_types_filter__:
                 continue
-
+        
+            # Filter by language if filter is set
             filtered_sources = [
-                source
-                for source in sources
+                source for source in sources
                 if not self.__language_filter__ or source.languages & self.__language_filter__
             ]
+        
             if filtered_sources:
                 filtered_mapping[source_type] = filtered_sources
-
+    
         return filtered_mapping
 
     @property
