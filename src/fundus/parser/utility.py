@@ -891,7 +891,7 @@ def determine_bounds(
     dom: DOM, paragraph_selector: XPath, upper_boundary_selector: XPath, lower_boundary_selector: Optional[XPath]
 ) -> Optional[Bounds]:
     def get_sorted_indices(nodes: List[lxml.html.HtmlElement]) -> List[int]:
-        return sorted([dom.get_index(node) for node in nodes])
+        return sorted([dom.get_index(node) for node in nodes], reverse=True)
 
     # the getitem on upper_boundary_selector ensures that this throws an exception, if there are no
     # upper_boundary_node present, as well as removing excess ones.
