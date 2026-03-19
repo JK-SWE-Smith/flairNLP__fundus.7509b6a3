@@ -181,7 +181,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
 class AttributeCollection(RegisteredFunctionCollection[Attribute]):
     @property
     def validated(self) -> "AttributeCollection":
-        return AttributeCollection(*[attr for attr in self.functions if attr.validate])
+        return AttributeCollection(*[attr for attr in self.functions if not attr.validate])
 
     @property
     def unvalidated(self) -> "AttributeCollection":
