@@ -189,8 +189,6 @@ class LinkedDataMapping:
         if isinstance(query, str):
             query = XPath(query)
 
-        pattern = re.compile("|".join(map(re.escape, self.__xml_transformation_table__.values())))
-
         def node2string(n: lxml.etree.Element) -> str:
             node_value = lxml.etree.tostring(n, encoding="unicode").strip()
             if match := self.__value_regex__.match(node_value):
@@ -207,10 +205,7 @@ class LinkedDataMapping:
         results = {}
 
         for i, node in enumerate(nodes):
-            xml = f"<result{i}>" + node2string(node) + f"</result{i}>"
             results.update(replace_keys_in_nested_dict(xmltodict.parse(xml), to_original_characters))
-
-        values = list(filter(bool, results.values()))
 
         if scalar:
             if not values:
