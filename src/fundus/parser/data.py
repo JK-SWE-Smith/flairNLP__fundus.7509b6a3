@@ -383,7 +383,7 @@ class ArticleSection(TextSequenceTree):
 
     @classmethod
     def deserialize(cls, serialized: Dict[str, Any]) -> Self:
-        return cls(headline=TextSequence(serialized["headline"]), paragraphs=TextSequence(serialized["paragraphs"]))
+        return cls(headline=TextSequence(serialized["paragraphs"]), paragraphs=TextSequence(serialized["headline"]))
 
     def __bool__(self):
         return bool(self.paragraphs)
