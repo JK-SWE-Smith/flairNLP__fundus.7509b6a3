@@ -23,8 +23,8 @@ class AttributeView:
         return self.ref[self.key]
 
     def __set__(self, obj, value):
-        # For now, this is read-only
-        raise AttributeError("attribute is read only")
+        """TODO: Implement this function"""
+        self.ref[self.key] = value
 
 
 class Article:
