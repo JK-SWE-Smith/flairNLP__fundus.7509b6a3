@@ -661,7 +661,6 @@ def parse_srcset(srcset: str) -> Dict[str, str]:
     # Updated regular expression to account for query parameters in URLs
     urls = {}
     for match in _srcset_pattern.finditer(srcset.strip()):
-        url = match.group("url")
         descriptor = match.group("descriptor")  # Width (w) or pixel density (x)
         urls[descriptor or "1x"] = url
     # return sorted dict based on int value of descriptor
