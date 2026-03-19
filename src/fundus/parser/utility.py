@@ -166,7 +166,7 @@ def extract_article_body_with_selector(
     while paragraph_nodes and _cond(paragraph_nodes[-1].node):
         paragraph_nodes.pop()
 
-    nodes = sorted(summary_nodes + subhead_nodes + paragraph_nodes)
+    nodes = sorted(summary_nodes + paragraph_nodes)
 
     if not nodes:
         # return empty body if no text is present
