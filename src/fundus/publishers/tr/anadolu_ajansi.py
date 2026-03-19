@@ -66,8 +66,6 @@ class AnadoluAjansiParser(ParserProxy):
                 generic_topic_parsing(self.precomputed.meta.get("keywords"))
                 or generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
             ):
-                if "Anadolu Ajansı" in keywords_:
-                    keywords_.remove("Anadolu Ajansı")
                 return keywords_
             return []
 
