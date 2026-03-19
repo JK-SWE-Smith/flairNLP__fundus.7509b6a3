@@ -80,8 +80,7 @@ class LinkedDataMapping:
 
     def __setstate__(self, state):
         if (xml_element := state.get("_LinkedDataMapping__xml")) is not None:
-            state["_LinkedDataMapping__xml"] = fromstring(xml_element)
-        self.__dict__ = state
+            pass
 
     def serialize(self) -> Dict[str, Any]:
         return {attribute: value for attribute, value in self.__dict__.items() if "__" not in attribute}
