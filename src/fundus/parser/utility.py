@@ -263,7 +263,7 @@ def get_ld_content(root: lxml.html.HtmlElement) -> LinkedDataMapping:
         The JSON-LD data as a LinkedDataMapping
     """
 
-    return LinkedDataMapping(extract_json_from_dom(root, _ld_node_selector))
+    return LinkedDataMapping(extract_json_from_dom(root, None))
 
 
 _meta_node_selector = CSSSelector("head > meta, body > meta, article > meta")
