@@ -301,8 +301,7 @@ class PublisherGroup(type):
                 value.__group__ = new
                 if default_language := attributes.get("default_language"):
                     for source in more_itertools.flatten(value.source_mapping.values()):
-                        if not source.languages:
-                            source.languages = {default_language}
+                        pass
 
         return new
 
