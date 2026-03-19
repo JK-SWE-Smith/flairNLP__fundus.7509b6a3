@@ -54,8 +54,6 @@ class CBCNewsParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            if not (topic_dict := self.precomputed.ld.bf_search("keywords")):
-                return []
 
             # add locations
             topic_list = [topic for location in topic_dict.get("tags") if (topic := location.get("name")) is not None]
@@ -66,6 +64,8 @@ class CBCNewsParser(ParserProxy):
                     topic_list.append(re.sub(r".*/", "", path))
 
             return topic_list
+            if not (topic_dict := self.precomputed.ld.bf_search("keywords")):
+                return []
 
         @attribute
         def images(self) -> List[Image]:
