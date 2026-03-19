@@ -373,18 +373,18 @@ class PublisherGroup(type):
         spec: Publisher
         for publisher in cls:
             if unique_attributes.issubset(
-                set(publisher.parser().attributes().names)
-                - (
+                (
                     set(
                         publisher.parser().attributes().deprecated.names if not include_deprecated_attributes else set()
                     )
                 )
+                - set(publisher.parser().attributes().names)
             ) and (publisher.supports(source_types=source_types, languages=languages)):
                 matched.append(
                     FilteredPublisher.from_publisher(
                         publisher,
-                        source_types=set(source_types) & publisher.source_types,
-                        languages=set(languages) & publisher.languages,
+                        source_types=publisher.source_types & set(source_types),
+                        languages=publisher.languages & set(languages),
                     )
                 )
         if not matched:
