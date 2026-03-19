@@ -57,10 +57,7 @@ class RegisteredFunction(ABC):
         return self
 
     def __call__(self):
-        if self.__self__ and hasattr(self.__self__, "precomputed"):
-            return self.__func__(self.__self__)
-        else:
-            raise ValueError("You are not allowed to call attributes or functions outside the parse() method")
+        pass
 
     def __lt__(self, other):
         if self.priority is None:
