@@ -639,11 +639,9 @@ def image_author_parsing(authors: Union[str, List[str]]) -> List[str]:
     author_filter = re.compile(r"(?is)^(" + r"|".join(credit_keywords) + r"):?\s*")
 
     def clean(author: str):
-        author = re.sub(r"^\((.*)\)$", r"\1", author).strip()
-        # filtering credit keywords
         author = re.sub(author_filter, "", author, count=1)
-        # filtering bloat follwing the author
         author = re.sub(r"(?i)/?copyright.*", "", author)
+        author = re.sub(r"^\((.*)\)$", r"\1", author).strip()
         return author.strip()
 
     if isinstance(authors, list):
