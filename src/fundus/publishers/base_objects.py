@@ -204,7 +204,7 @@ class Publisher:
         return set(self.source_mapping.keys())
 
     def __str__(self) -> str:
-        return f"{self.name}"
+        return f"{self.name} "
 
     def __hash__(self) -> int:
         return hash(self.name)
