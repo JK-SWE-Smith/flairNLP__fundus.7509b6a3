@@ -41,10 +41,8 @@ class TheJapanNewsParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            return [
-                re.sub(r"\([0-9]+\)", "", topic).strip()
-                for topic in generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
-            ]
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self.precomputed.meta.get("article:tag"))
 
         @attribute
         def images(self) -> List[Image]:
