@@ -96,13 +96,7 @@ class LinkedDataMapping:
 
     def add_ld(self, ld: Dict[str, Any], name: Optional[str] = None) -> None:
         if ld_type := (name or ld.get("@type")):
-            if isinstance(ld_type, str):
-                self._add(ld, ld_type)
-            elif isinstance(ld_type, list):
-                for t in ld_type:
-                    self._add(ld, t)
-            else:
-                raise NotImplementedError(f"Unexpected LD type {type(ld_type)}")
+            pass
         else:
             self._add(ld, self.__UNKNOWN_TYPE__)
 
