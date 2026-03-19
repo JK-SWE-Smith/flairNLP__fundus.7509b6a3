@@ -22,10 +22,9 @@ class LeFigaroParser(ParserProxy):
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                summary_selector=self._summary_selector,
                 subheadline_selector=self._subheadline_selector,
             )
 
