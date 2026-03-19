@@ -61,7 +61,8 @@ class TimesLiveParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.ld.bf_search("headline")
+            """TODO: Implement this function"""
+            return generic_title_parsing(self.precomputed.ld.bf_search("headline"))
 
         @attribute
         def topics(self) -> List[str]:
@@ -69,16 +70,14 @@ class TimesLiveParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
+            """TODO: Implement this function"""
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 lower_boundary_selector=XPath("//div[@class='wrap']//hr"),
-                upper_boundary_selector=XPath("//h1"),
-                image_selector=XPath("//div[contains(@class, 'image-container')]//img"),
-                caption_selector=XPath(
-                    "./ancestor::div[contains(@class, 'image-container')]//span[@class='description']"
-                ),
-                author_selector=XPath("./ancestor::div[contains(@class, 'image-container')]//span[@class='name']"),
+                upper_boundary_selector=self._subheadline_selector,
+                caption_selector=XPath("./ancestor::figure//span[contains(@class, 'caption')]"),
+                author_selector=XPath("./ancestor::figure//span[contains(@class, 'credit')]"),
                 relative_urls=True,
             )
 
