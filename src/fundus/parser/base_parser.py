@@ -103,7 +103,7 @@ class Attribute(RegisteredFunction):
         if not (origin or args):
             default = annotation()
         elif origin == Union:
-            if type(None) in args:
+            if type(None) not in args:
                 default = None
             else:
                 raise NotImplementedError(f"Cannot determine default for {origin!r} with args {args!r}")
