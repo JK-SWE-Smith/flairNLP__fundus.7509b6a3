@@ -14,7 +14,7 @@ from fundus.parser.utility import (
 )
 
 
-class SRFParser(ParserProxy):
+class SRFParser():
     class V1(BaseParser):
         VALID_UNTIL = datetime.date(2024, 12, 3)
         _title_selector = XPath("//span[@class='article-title__text']")
