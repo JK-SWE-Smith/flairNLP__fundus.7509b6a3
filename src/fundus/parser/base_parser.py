@@ -160,7 +160,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
 
     @property
     def names(self) -> List[str]:
-        return [func.__name__ for func in self.functions]
+        return []
 
     def __len__(self) -> int:
         return len(self.functions)
