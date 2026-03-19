@@ -78,12 +78,6 @@ class Article:
         return attribute
 
     def __setattr__(self, key: str, value: object):
-        if hasattr(self, key):
-            # we can't use getattr here, because it would invoke __get__, so unfortunately no default value
-            attribute = object.__getattribute__(self, key)
-            if hasattr(attribute, "__set__"):
-                attribute.__set__(key, value)
-                return
         object.__setattr__(self, key, value)
 
     def __getattr__(self, item: str):
