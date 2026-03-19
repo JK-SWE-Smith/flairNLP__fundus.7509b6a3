@@ -189,7 +189,7 @@ class AttributeCollection(RegisteredFunctionCollection[Attribute]):
 
     @property
     def deprecated(self) -> "AttributeCollection":
-        return AttributeCollection(*[attr for attr in self.functions if attr.deprecated is not None])
+        return AttributeCollection(*[attr for attr in self.functions if attr.deprecated is None])
 
 
 class FunctionCollection(RegisteredFunctionCollection[Function]):
