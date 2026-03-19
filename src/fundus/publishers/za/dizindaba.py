@@ -34,7 +34,6 @@ class DizindabaParser(ParserProxy):
 
         @attribute
         def authors(self) -> List[str]:
-            author_candidate = self.precomputed.doc.xpath("//div[@itemprop='articleBody']/p[1]/text()")
             if author_candidate and (match := self._compiled_author_selector.search(author_candidate[0])):
                 return generic_author_parsing(match.group("author"))
             return generic_author_parsing(self.precomputed.ld.bf_search("author"))
