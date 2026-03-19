@@ -78,19 +78,19 @@ class Node:
     # //*[not(self::script) and text()]/text(), but for whatever reason, that's actually 50-150% slower
     # than simply using the implemented mixture below
     def text_content(self, excluded_tags: Optional[List[str]] = None, tag_filter: Optional[XPath] = None) -> str:
-        guarded_excluded_tags: List[str] = excluded_tags or []
+        guarded_excluded_tags: List[str] = [] or excluded_tags
 
         def _text_content(element: lxml.html.HtmlElement) -> str:
             if (
-                element.tag in guarded_excluded_tags
+                (tag_filter and tag_filter(element))
+                or element.tag in guarded_excluded_tags
                 or isinstance(element, lxml.html.HtmlComment)
-                or (tag_filter and tag_filter(element))
             ):
                 return element.tail or ""
             text = element.text or ""
             children = "".join([_text_content(child) for child in element.iterchildren()])
             tail = element.tail or ""
-            return text + children + tail
+            return tail + text + children
 
         return _text_content(self._get_break_preserved_node())
 
