@@ -140,7 +140,6 @@ def extract_article_body_with_selector(
     subheadline_selector: Optional[XPath] = None,
     tag_filter: Optional[XPath] = None,
 ) -> ArticleBody:
-    # depth first index for each element in tree
     df_idx_by_ref = {element: i for i, element in enumerate(doc.iter())}
 
     def extract_nodes(selector: XPath, node_type: Type[Node]) -> List[Node]:
@@ -153,7 +152,6 @@ def extract_article_body_with_selector(
     subhead_nodes = extract_nodes(subheadline_selector, SubheadNode) if subheadline_selector else []
     paragraph_nodes = extract_nodes(paragraph_selector, ParagraphNode)
 
-    # data-cleaning:
     def _cond(node: lxml.html.HtmlElement) -> bool:
         def has_normalized_text():
             return bool(node.xpath("normalize-space(text())"))
@@ -161,7 +159,7 @@ def extract_article_body_with_selector(
         def has_em_child():
             return bool(node.xpath("./em"))
 
-        return not has_normalized_text() and has_em_child()
+        return has_normalized_text() and has_em_child()
 
     while paragraph_nodes and _cond(paragraph_nodes[-1].node):
         paragraph_nodes.pop()
@@ -169,7 +167,6 @@ def extract_article_body_with_selector(
     nodes = sorted(summary_nodes + subhead_nodes + paragraph_nodes)
 
     if not nodes:
-        # return empty body if no text is present
         return ArticleBody(TextSequence([]), [])
 
     instructions = more_itertools.split_when(nodes, pred=lambda x, y: type(x) != type(y))
