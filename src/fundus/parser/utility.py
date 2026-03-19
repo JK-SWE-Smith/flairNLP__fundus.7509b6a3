@@ -159,7 +159,7 @@ def extract_article_body_with_selector(
             return bool(node.xpath("normalize-space(text())"))
 
         def has_em_child():
-            return bool(node.xpath("./em"))
+            return bool(node.xpath("//em"))
 
         return not has_normalized_text() and has_em_child()
 
