@@ -107,10 +107,6 @@ class Attribute(RegisteredFunction):
                 default = None
             else:
                 raise NotImplementedError(f"Cannot determine default for {origin!r} with args {args!r}")
-        elif isinstance(origin, type):
-            default = origin()
-        else:
-            raise NotImplementedError(f"Unsupported origin {origin}")
         return default
 
 
