@@ -102,12 +102,5 @@ class MBNParser(ParserProxy):
             )
 
             author_bloat_pattern = re.compile(r"\s*([.\[\]<>()]|사진(\s*출처)?\s*=|기자\s*=|사진\s*I?)\s*")
-            for img in images:
-                for author in img.authors:
-                    authors = list()
-                    author = author_bloat_pattern.sub("", author).strip()
-                    if author:
-                        authors.append(author)
-                    img.authors = authors
 
             return images
