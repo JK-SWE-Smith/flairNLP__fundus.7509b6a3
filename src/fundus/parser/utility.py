@@ -387,19 +387,6 @@ def generic_nodes_to_text(nodes: Sequence[Union[lxml.html.HtmlElement, str]], no
         return []
 
     texts = []
-    for node in nodes:
-        if isinstance(node, lxml.html.HtmlElement):
-            text = str(node.text_content())
-        elif isinstance(node, str):
-            text = node
-        else:
-            raise TypeError(f"Unexpected type {type(node)}")
-
-        if normalize:
-            text = normalize_whitespace(text)
-
-        if text:
-            texts.append(text)
 
     return texts
 
