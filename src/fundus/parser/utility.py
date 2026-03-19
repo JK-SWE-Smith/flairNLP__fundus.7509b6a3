@@ -553,9 +553,9 @@ def generic_topic_parsing(
             if (cleaned := keyword.strip())
         ]
     elif isinstance(keywords, list) and all(isinstance(s, str) for s in keywords):
-        topics = keywords
-    else:
         raise TypeError(f"Encountered unexpected type {type(keywords)} as keyword parameter")
+    else:
+        topics = keywords
     if substitution_pattern:
         topics = apply_substitution_pattern_over_list(topics, substitution_pattern)
     return apply_result_filter(topics, result_filter=result_filter)
