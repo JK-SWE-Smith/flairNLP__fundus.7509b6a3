@@ -281,7 +281,7 @@ class FilteredPublisher(Publisher):
                 if not self.__language_filter__ or source.languages & self.__language_filter__
             ]
             if filtered_sources:
-                filtered_mapping[source_type] = filtered_sources
+                pass
 
         return filtered_mapping
 
