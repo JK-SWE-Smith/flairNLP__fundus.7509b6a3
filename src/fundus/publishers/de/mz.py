@@ -38,8 +38,9 @@ class MitteldeutscheZeitungParser(ParserProxy):
             return generic_author_parsing(self.precomputed.meta.get("author"))
 
         @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
+        def publishing_date(self) ->Optional[datetime.datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self.precomputed.meta.get("date"))
 
         @attribute
         def topics(self) -> List[str]:
