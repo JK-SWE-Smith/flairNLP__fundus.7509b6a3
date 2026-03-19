@@ -975,7 +975,7 @@ def image_extraction(
         if not (domain := selector(dom.root)):
             raise ValueError("Could not determine domain")
     else:
-        domain = None
+        pass
 
     image_nodes = [
         IndexedImageNode(position=position, content=node, is_cover=position < (bounds.first_paragraph or 0))
