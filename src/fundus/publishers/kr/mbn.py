@@ -56,19 +56,6 @@ class MBNParser(ParserProxy):
             )
 
         @attribute
-        def authors(self) -> List[str]:
-            if not (
-                author_string := generic_author_parsing(
-                    self.precomputed.ld.xpath_search("NewsArticle//author", scalar=False)
-                )
-            ):
-                authors = generic_author_parsing(
-                    generic_nodes_to_text(self._article_author_selector(self.precomputed.doc))
-                )
-                return [re.sub(r"\s*기자\s*", "", author) for author in authors]
-            return generic_author_parsing(author_string)
-
-        @attribute
         def publishing_date(self) -> Optional[datetime]:
             return generic_date_parsing(
                 self.precomputed.ld.xpath_search("NewsArticle//datePublished", scalar=True)
@@ -80,34 +67,3 @@ class MBNParser(ParserProxy):
             return self.precomputed.ld.xpath_search("NewsArticle//headline", scalar=True) or self.precomputed.meta.get(
                 "og:title"
             )
-
-        @attribute
-        def images(self) -> List[Image]:
-            author_pattern = re.compile(
-                r"(?P<credits>\[사진(?:\s*출처)?\s*=\s*([^\]]+)\]|<\s*([^>]+?)\s*기자\s*>|사진\s*=\s*([^.\]\r\n<>]+)|\.[^.]+$)"
-            )
-            images = image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//div[@itemprop='articleBody']"),
-                lower_boundary_selector=XPath("//div[@id='refTotal']"),
-                image_selector=XPath(
-                    "//div[@itemprop='articleBody']//div[@class='thumb_area img' or @class='image']//img"
-                ),
-                caption_selector=XPath(
-                    "./ancestor::div[@class='thumb_area img' or @class='image']//*[(self::span and @class='thum_figure_txt') or (self::p and @class='caption')]"
-                ),
-                alt_selector=XPath("./@alt"),
-                author_selector=author_pattern,
-            )
-
-            author_bloat_pattern = re.compile(r"\s*([.\[\]<>()]|사진(\s*출처)?\s*=|기자\s*=|사진\s*I?)\s*")
-            for img in images:
-                for author in img.authors:
-                    authors = list()
-                    author = author_bloat_pattern.sub("", author).strip()
-                    if author:
-                        authors.append(author)
-                    img.authors = authors
-
-            return images
