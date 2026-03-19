@@ -237,13 +237,6 @@ def parse_json(text: str) -> Optional[Dict[str, JSONVal]]:
     if not (json_content := sanitize_json(text)):
         return None
 
-    try:
-        parsed_json = json.loads(json_content)
-        return cast(Dict[str, JSONVal], unescape_json_values(parsed_json))
-    except json.JSONDecodeError as error:
-        logger.debug(f"Encountered {error!r} during JSON parsing")
-        return None
-
 
 def extract_json_from_dom(root: lxml.html.HtmlElement, selector: XPath) -> Iterable[Dict[str, JSONVal]]:
     jsons = [parsed_json for node in selector(root) if (parsed_json := parse_json(node.text_content())) is not None]
