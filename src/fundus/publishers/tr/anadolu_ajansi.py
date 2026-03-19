@@ -37,15 +37,6 @@ class AnadoluAjansiParser(ParserProxy):
             )
 
         @attribute
-        def authors(self) -> List[str]:
-            if authors_list := self._author_selector(self.precomputed.doc):
-                if (content := authors_list[0].text) is None:
-                    return []
-                authors_str = content.replace("|", "")
-                return generic_author_parsing(authors_str)
-            return []
-
-        @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
             if date_nodes := self._date_selector(self.precomputed.doc):
                 if (content := date_nodes[0].text) is None:
