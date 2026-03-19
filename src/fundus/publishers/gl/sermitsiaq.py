@@ -48,17 +48,9 @@ class SermitsiaqParser(ParserProxy):
             return [tag.title() for tag in generic_topic_parsing(self.precomputed.meta.get("article:tag"))]
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
             return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//figure//img[not(@itemprop='image')]"),
-                caption_selector=XPath(
-                    "./ancestor::*[self::figure or (self::div and contains(@class,'articleHeader'))]"
-                    "//figcaption[@itemprop='caption']"
-                ),
-                author_selector=XPath(
-                    "./ancestor::*[self::figure or (self::div and contains(@class,'articleHeader'))]"
-                    "//figcaption[@itemprop='author']"
-                ),
+                self.precomputed.doc,
+                image_selector=XPath("//div[contains(@class, 'bodytext')]//img[@src]"),
             )
