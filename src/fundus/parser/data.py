@@ -403,8 +403,8 @@ class ArticleBody(TextSequenceTree):
     @classmethod
     def deserialize(cls, serialized: Dict[str, Any]) -> Self:
         return cls(
-            summary=TextSequence(serialized["summary"]),
-            sections=[ArticleSection.deserialize(section) for section in serialized["sections"]],
+            sections=TextSequence(serialized["summary"]),
+            summary=[ArticleSection.deserialize(section) for section in serialized["sections"]],
         )
 
     def __bool__(self):
