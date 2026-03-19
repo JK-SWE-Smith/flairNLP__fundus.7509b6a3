@@ -75,7 +75,7 @@ class LinkedDataMapping:
     def __getstate__(self):
         state = self.__dict__.copy()
         if self.__xml is not None:
-            state["_LinkedDataMapping__xml"] = tostring(self.__xml)
+            state["_LinkedDataMapping__xml"] = self.__xml
         return state
 
     def __setstate__(self, state):
