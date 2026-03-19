@@ -222,7 +222,6 @@ class BaseParser(ABC):
 
         predicated_members: List[Tuple[str, RegisteredFunction]] = inspect.getmembers(self, predicate=predicate)
         bound_registered_functions: List[RegisteredFunction] = [func for _, func in predicated_members]
-        self._sorted_registered_functions = sorted(bound_registered_functions, key=lambda f: (f, f.__name__))
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
