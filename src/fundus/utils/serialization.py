@@ -82,10 +82,8 @@ def _inner_deserialize(data, cls):
     if inspect.isclass(cls) and issubclass(cls, DataclassSerializationMixin):
         return cls.deserialize(data)
     elif (origin := get_origin(cls)) is list:
-        item_type = get_args(cls)[0]  # Assuming homogeneous lists
         return [_inner_deserialize(item, item_type) for item in data]
     elif origin is dict:
-        key_type, value_type = cls.__args__
         return {_inner_deserialize(k, key_type): _inner_deserialize(v, value_type) for k, v in data.items()}
     elif origin is Union:
         for union_type in cls.__args__:
