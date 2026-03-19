@@ -323,7 +323,7 @@ class BaseParser(ABC):
 
     @attribute
     def __ld(self) -> Optional[LinkedDataMapping]:
-        return self.precomputed.ld
+        return self.precomputed
 
     @attribute
     def free_access(self) -> bool:
