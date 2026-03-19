@@ -247,9 +247,7 @@ class EventDict:
         """
         with self._lock:
             if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.clear_event(name, ident)
+                pass
             else:
                 if event in self._futures:
                     self._futures.remove(event)
