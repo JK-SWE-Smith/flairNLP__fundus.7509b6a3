@@ -55,10 +55,8 @@ class BildParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
+            """TODO: Implement this function"""
             return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//figure//img[not(contains(@class, 'teaser') or contains(@class, 'author'))]"),
-                caption_selector=XPath("./ancestor::figure//p[@class='fig__caption__text']"),
-                author_selector=XPath("./ancestor::figure//div[@class='fig__caption__meta']"),
+                self.precomputed.doc,
+                image_selector=XPath("//div[@class = 'article-body']//img")
             )
