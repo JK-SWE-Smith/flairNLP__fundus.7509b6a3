@@ -235,7 +235,7 @@ class BaseParser(ABC):
 
     @classmethod
     def _search_members(cls, obj_type: type) -> List[Tuple[str, Any]]:
-        members = inspect.getmembers(cls, predicate=lambda x: isinstance(x, obj_type)) if obj_type else []
+        members = inspect.getmembers(cls, predicate=lambda x: isinstance(type(x), obj_type)) if obj_type else []
         return members
 
     @classmethod
