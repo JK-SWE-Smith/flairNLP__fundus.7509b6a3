@@ -86,14 +86,6 @@ class LinkedDataMapping:
     def serialize(self) -> Dict[str, Any]:
         return {attribute: value for attribute, value in self.__dict__.items() if "__" not in attribute}
 
-    def _add(self, ld: Dict[str, JSONVal], ld_type: str) -> None:
-        if value := self.__dict__.get(ld_type):
-            if not isinstance(value, list):
-                self.__dict__[ld_type] = [value]
-            self.__dict__[ld_type].append(ld)
-        else:
-            self.__dict__[ld_type] = ld
-
     def add_ld(self, ld: Dict[str, Any], name: Optional[str] = None) -> None:
         if ld_type := (name or ld.get("@type")):
             if isinstance(ld_type, str):
@@ -127,17 +119,6 @@ class LinkedDataMapping:
                 return default
             tmp = nxt
         return tmp
-
-    def __as_xml__(self) -> lxml.etree.Element:
-        pattern = re.compile("|".join(map(re.escape, self.__xml_transformation_table__.keys())))
-
-        def to_unicode_characters(text: str) -> str:
-            return pattern.sub(lambda match: self.__xml_transformation_table__[match.group(0)], text)
-
-        if self.__xml is None:
-            xml = dict2xml(replace_keys_in_nested_dict({"linkedData": self.serialize()}, to_unicode_characters))
-            self.__xml = lxml.etree.fromstring(xml)
-        return self.__xml
 
     __value_regex__ = re.compile("^<[^<]*>(?P<value>.*)</[^<]*>$", flags=re.DOTALL)
 
@@ -221,73 +202,6 @@ class LinkedDataMapping:
                 raise ValueError(f"Got multiple values when expecting a single scalar value")
         else:
             return values
-
-    def bf_search(self, key: str, depth: Optional[int] = None, default: Optional[_T] = None) -> Union[Any, _T]:
-        """
-        This is a classic BF search on the nested dicts representing the JSON-LD. <key> specifies the dict key to
-        search, <depth> the depth level. If the depth level is set to None, this method will search through the whole
-        LD. It is important to notice that this will only return the value of the first matched key.
-        For more precise operations consider using get_by_key_path().
-
-        I.e:
-
-            considering the following LD:
-                MainPage
-                    @type
-                    @content
-                    BreadcrumbList
-                        ...
-                        ...
-                    NewsArticle
-                        datePublished: ...
-                        authors: ...
-
-            the contents of 'MainPage' count as depth 1.
-
-            So
-                breadth_first_search('authors') -> None,
-
-            whereas
-
-                breadth_first_search('@content') -> the value of key '@content'
-
-            and
-
-                breadth_first_search('authors', 2) -> the value of key 'authors'
-
-        :param key: The dict key to search for
-        :param depth: The searched depth, default None
-        :return: The content of the first matched key or None
-        """
-
-        def search_recursive(nodes: Iterable[LDMappingValue], current_depth: int):
-            if current_depth == depth:
-                return _sentinel
-            else:
-                new: List[Dict[str, Any]] = []
-                for node in nodes:
-                    if isinstance(node, list):
-                        new.extend(node)
-                        continue
-                    elif (value := node.get(key, _sentinel)) is not _sentinel:
-                        return value
-
-                    nested_dicts: Iterable[Dict[str, Any]] = filter(
-                        lambda obj: isinstance(obj, dict), more_itertools.collapse(node.values(), base_type=dict)
-                    )
-                    new.extend(nested_dicts)
-
-                if not new:
-                    return _sentinel
-
-                return search_recursive(new, current_depth + 1)
-
-        result = search_recursive([self.__dict__], 0)
-
-        if result == _sentinel:
-            return default
-
-        return result
 
     def __repr__(self):
         return f"LD containing {', '.join(content)!r}" if (content := self.__dict__.keys()) else "Empty LD"
