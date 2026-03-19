@@ -68,7 +68,6 @@ class DWParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            topic_nodes = self._topic_selector(self.precomputed.doc)
             if (topic_string := strip_nodes_to_text(topic_nodes, join_on=", ")) is not None:
                 return topic_string.split(", ")
             return []
