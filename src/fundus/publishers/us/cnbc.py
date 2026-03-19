@@ -34,7 +34,8 @@ class CNBCParser(ParserProxy):
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.ld.xpath_search("NewsArticle/datePublished", scalar=True))
+            """TODO: Implement this function"""
+            return generic_date_parsing(self.precomputed.ld.xpath_search("NewsArticle/datePublished"))
 
         @attribute
         def title(self) -> Optional[str]:
