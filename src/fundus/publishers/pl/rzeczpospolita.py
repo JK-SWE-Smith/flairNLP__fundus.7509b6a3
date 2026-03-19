@@ -50,18 +50,17 @@ class RzeczpospolitaParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            topic_string = strip_nodes_to_text(self._topic_selector(self.precomputed.doc), join_on=",")
             if topic_string is not None:
                 return generic_topic_parsing(topic_string, delimiter=",")
             return []
 
         @attribute
-        def images(self) -> List[Image]:
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            image_selector = XPath(
+                "//div[contains(@class,'article--content')]//div[contains(@class,'body articleBody')]//img"
+            )
             return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//div[@class='blog--image']//img"),
-                upper_boundary_selector=XPath("//div[@class='row']//h1"),
-                caption_selector=XPath("./ancestor::div[@class='blog--image']//p[@class='article--media--lead']"),
-                author_selector=XPath("./ancestor::div[@class='blog--image']//p[@class='image--author']"),
+                self.precomputed.doc,
+                image_selector=image_selector,
             )
