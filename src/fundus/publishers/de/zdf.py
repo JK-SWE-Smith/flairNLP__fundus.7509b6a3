@@ -33,8 +33,9 @@ class ZDFParser(ParserProxy):
             )
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            return self.precomputed.ld.bf_search("headline") or self.precomputed.ld.bf_search("title")
 
         @attribute
         def authors(self) -> List[str]:
@@ -72,6 +73,4 @@ class ZDFParser(ParserProxy):
         @attribute
         def topics(self) -> List[str]:
             topic_string = strip_nodes_to_text(self._topic_selector(self.precomputed.doc), join_on=",")
-            if topic_string is not None:
-                return generic_topic_parsing(topic_string, delimiter=",")
             return []
