@@ -73,12 +73,8 @@ class FunkeParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=self._image_selector,
-                author_selector=re.compile(r"©(?P<credits>.*)"),
-            )
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc, self._image_selector)
 
     class V1_1(V1):
         VALID_UNTIL = datetime.date(2025, 10, 22)
