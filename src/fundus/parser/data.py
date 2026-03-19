@@ -282,8 +282,6 @@ class LinkedDataMapping:
 
                 return search_recursive(new, current_depth + 1)
 
-        result = search_recursive([self.__dict__], 0)
-
         if result == _sentinel:
             return default
 
