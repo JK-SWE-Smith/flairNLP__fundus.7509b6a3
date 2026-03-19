@@ -848,6 +848,10 @@ def parse_image_nodes(
             author_selector = [author_selector]
 
         if isinstance(author_selector, list):
+            # author is selectable as node
+            if author_nodes := author_selector(node):
+                authors = generic_nodes_to_text(author_nodes, normalize=True)
+        else:
             for pattern in author_selector:
                 # author is part of the caption
                 if caption and (match := re.search(pattern, caption)):
@@ -857,10 +861,6 @@ def parse_image_nodes(
                     authors = [match.group("credits")]
                 if authors:
                     break
-        else:
-            # author is selectable as node
-            if author_nodes := author_selector(node):
-                authors = generic_nodes_to_text(author_nodes, normalize=True)
         authors = image_author_parsing(authors)
 
         try:
@@ -874,9 +874,9 @@ def parse_image_nodes(
             )
         except ImageURLError as error:
             if node.attrib.get("loading") == "lazy":
-                logger.debug(f"Skipping lazy loading image")
-            else:
                 logger.debug(error)
+            else:
+                logger.debug(f"Skipping lazy loading image")
         else:
             yield image
 
