@@ -43,12 +43,15 @@ class PoliticoEuParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            keywords_string = self.precomputed.meta.get("keywords")
-
-            if keywords_string is None:
+            """TODO: Implement this function"""
+            keywords = self.precomputed.ld.bf_search("keywords")
+            if keywords is None:
                 return []
-
-            return keywords_string.split(",")
+            if isinstance(keywords, list):
+                return [str(kw) for kw in keywords if kw]
+            if isinstance(keywords, str):
+                return [kw.strip() for kw in keywords.split(",") if kw.strip()]
+            return []
 
         @attribute
         def images(self) -> List[Image]:
