@@ -225,15 +225,6 @@ class Publisher:
     def supports(
         self, source_types: Optional[List[Type[URLSource]]] = None, languages: Optional[List[str]] = None
     ) -> bool:
-        # we iterate source by source instead of checking self.languages and self.source_types,
-        # because we need to know if there is a source supporting the given combination of
-        # <source_types> and <languages>
-        filtered_sources = [
-            source
-            for source in more_itertools.flatten(self.source_mapping.values())
-            if (type(source) in source_types if source_types else True)
-            and (source.languages & set(languages) if languages else True)
-        ]
 
         return any(filtered_sources)
 
