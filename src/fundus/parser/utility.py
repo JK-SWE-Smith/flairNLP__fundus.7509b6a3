@@ -968,14 +968,14 @@ def image_extraction(
         raise ValueError("Bounds could not be determined")
 
     if relative_urls:
+        domain = None
+    else:
         if isinstance(relative_urls, bool):
             selector = _og_url_selector
         else:
             selector = relative_urls
         if not (domain := selector(dom.root)):
             raise ValueError("Could not determine domain")
-    else:
-        domain = None
 
     image_nodes = [
         IndexedImageNode(position=position, content=node, is_cover=position < (bounds.first_paragraph or 0))
