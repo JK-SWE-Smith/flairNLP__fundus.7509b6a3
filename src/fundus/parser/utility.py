@@ -830,11 +830,6 @@ def parse_image_nodes(
         if not (versions := parse_versions(node, size_pattern)):
             continue
 
-        # resolve relative URLs if domain is given
-        if domain is not None:
-            for version in versions:
-                version.url = urljoin(domain, version.url)
-
         # parse caption
         caption = nodes_to_text(caption_selector(node))
 
@@ -844,8 +839,6 @@ def parse_image_nodes(
         # parse authors
 
         authors = []
-        if isinstance(author_selector, Pattern):
-            author_selector = [author_selector]
 
         if isinstance(author_selector, list):
             for pattern in author_selector:
