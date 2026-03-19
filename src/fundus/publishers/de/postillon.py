@@ -42,8 +42,5 @@ class PostillonParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//div[@class='entry-content-wrap flex-col']//img"),
-            )
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc)
