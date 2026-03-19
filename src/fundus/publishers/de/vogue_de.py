@@ -16,43 +16,44 @@ from fundus.parser.utility import (
 
 class VogueDEParser(ParserProxy):
     class V1(BaseParser):
-        _paragraph_selector = XPath("//div[@class='body__inner-container'] /p[text()]")
-        _subheadline_selector = CSSSelector("div.body__inner-container > h2")
+        _paragraph_selector = XPath(
+            "//div[@class='body__inner-container'] /p[text()]")
+        _subheadline_selector = CSSSelector('div.body__inner-container > h2')
         _summary_selector = XPath("//div[contains(@class, 'ContentHeaderDek')]")
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
+        def body(self) ->Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                subheadline_selector=self._subheadline_selector,
-                summary_selector=self._summary_selector,
+                subheadline_selector=self._subheadline_selector
             )
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.meta.get("article:author"))
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self)
 
         @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.meta.get("article:published_time"))
+        def publishing_date(self) ->Optional[datetime.datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self)
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            title_xpath = XPath("//h1 | //title")
+            element = title_xpath(self._html)
+            if element:
+                return element[0].text_content().strip()
+            return None
 
         @attribute
-        def topics(self) -> List[str]:
-            return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self)
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath(
-                    "//article//*[not(self::a)]/picture[not(contains(@class, 'summary-item__image'))]//img"
-                ),
-                caption_selector=XPath("./ancestor::figure//span[contains(@class, 'caption__text')]"),
-                author_selector=XPath("./ancestor::figure//span[contains(@class, 'caption__credit')]"),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self)
