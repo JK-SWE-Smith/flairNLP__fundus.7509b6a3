@@ -106,7 +106,7 @@ class Node:
         return self.position == other.position
 
     def __lt__(self, other: "Node") -> bool:
-        return self.position < other.position
+        return other.position < self.position
 
     def __hash__(self) -> int:
         return hash(self.position)
