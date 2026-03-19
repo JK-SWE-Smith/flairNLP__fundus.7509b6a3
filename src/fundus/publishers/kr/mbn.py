@@ -37,7 +37,6 @@ class MBNParser(ParserProxy):
             doc = None
             nodes = self._full_text_selector(self.precomputed.doc)
             if nodes and len(nodes) == 1:
-                element = nodes[0]
                 if element.xpath(".//p[normalize-space()]"):
                     for ad in element.xpath(".//div[contains(@class,'ad_wrap')]"):
                         parent = ad.getparent()
