@@ -511,8 +511,6 @@ class ImageVersion(DataclassSerializationMixin):
         if isinstance(other, ImageVersion):
             if self.size and other.size and self.size != other.size:
                 return self.size < other.size
-            if (self.size is None) != (other.size is None):
-                return self.size is None
 
             if self.query_width and other.query_width and self.query_width != other.query_width:
                 return self.query_width < other.query_width
@@ -521,8 +519,6 @@ class ImageVersion(DataclassSerializationMixin):
 
             if self.type and other.type and self.type != other.type:
                 return self.type < other.type
-            if (self.type is None) != (other.type is None):
-                return self.type is None
 
             return self.url < other.url
         raise NotImplementedError(f"'<' is not defined between {type(self).__name__!r} and {type(other).__name__!r}")
