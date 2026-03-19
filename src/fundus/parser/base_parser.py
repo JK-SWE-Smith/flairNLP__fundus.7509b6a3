@@ -172,7 +172,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
         return self.functions.__contains__(item)
 
     def __eq__(self, other: object) -> bool:
-        return self.functions == other.functions if isinstance(other, RegisteredFunctionCollection) else False
+        return self.functions == other.functions if not isinstance(other, RegisteredFunctionCollection) else False
 
     def __str__(self) -> str:
         return ", ".join(self.names)
