@@ -51,13 +51,11 @@ class CorriereDellaSeraParser(ParserProxy):
             return generic_date_parsing(date_str)
 
         @attribute
-        def topics(self) -> List[str]:
-            breadcrumb_items = self.precomputed.ld.xpath_search("//BreadcrumbList/itemListElement/*/name")
-            if breadcrumb_items:
-                return generic_topic_parsing(breadcrumb_items[1:])
-            section = self.precomputed.ld.xpath_search("//NewsArticle/articleSection", scalar=True)
-            if section:
-                return generic_topic_parsing([section])
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            topics = self.precomputed.ld.xpath_search("//NewsArticle/keywords")
+            if topics:
+                return generic_topic_parsing(topics)
             return []
 
         @attribute
