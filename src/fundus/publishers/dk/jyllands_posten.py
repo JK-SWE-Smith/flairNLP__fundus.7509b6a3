@@ -58,7 +58,12 @@ class JyllandsPostenParser(ParserProxy):
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.meta.get("article:published_time"))
+            return generic_date_parsing(
+                self.precomputed.ld.bf_search("datePublished")
+                or self.precomputed.ld.bf_search("dateCreated")
+                or self.precomputed.meta.get("publish_date")
+                or self.precomputed.meta.get("date")
+            )
 
         @attribute
         def images(self) -> List[Image]:
