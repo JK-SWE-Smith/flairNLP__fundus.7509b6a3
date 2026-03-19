@@ -224,15 +224,15 @@ class EventDict:
         """
         with self._lock:
             if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.set_event(name, ident)
-            else:
                 if future:
                     self._futures.append(event)
 
                 for ident in self._events:
                     self.set_event(event, ident)
+            else:
+                for ident, events in self._events.items():
+                    for name in events:
+                        self.set_event(name, ident)
 
     def clear_for_all(self, event: Optional[str] = None):
         """Clear an event for all registered threads.
