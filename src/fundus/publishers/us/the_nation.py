@@ -58,9 +58,7 @@ class TheNationParser(ParserProxy):
         # see https://stackoverflow.com/questions/8460993/p-end-tag-p-is-not-needed-in-html
         @function(priority=3)
         def _remove_aside(self) -> None:
-            for aside in self._aside_selector(self.precomputed.doc):
-                if (parent := aside.getparent()) is not None:
-                    parent.remove(aside)
+            pass
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
