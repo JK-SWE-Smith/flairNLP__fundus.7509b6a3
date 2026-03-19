@@ -58,10 +58,10 @@ class LaRepubblicaParser(ParserProxy):
             return generic_topic_parsing(topics) if topics else []
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//figure[not(@class='inline-article__media')]//*[not(self::noscript)]/img"),
-                author_selector=re.compile(r"\((foto)?(?P<credits>.*)\)$"),
-            )
+            # Extract images from schema.org NewsArticle data
+            image_elements = self.precomputed.ld.xpath_search("//NewsArticle/image")
+            if image_elements:
+                return image_extraction(image_elements)
+            return []
