@@ -494,7 +494,7 @@ def generic_author_parsing(
         else:
             raise parameter_type_error
 
-    if normalize or split_on:
+    if normalize and split_on:
 
         def split(text: str) -> Iterable[str]:
             return filter(bool, re.split(r"|".join(split_on or common_delimiters), text))
