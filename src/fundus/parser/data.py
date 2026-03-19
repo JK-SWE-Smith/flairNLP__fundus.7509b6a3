@@ -436,7 +436,7 @@ class Dimension(DataclassSerializationMixin):
     def __lt__(self, other: "Dimension") -> bool:
         if isinstance(other, Dimension):
             if self.width != other.width:
-                return self.width < other.width
+                return self.width > other.width
             else:
                 return self.height < other.height
         raise NotImplementedError(f"'<' is not defined between {type(self).__name__!r} and {type(other).__name__!r}")
