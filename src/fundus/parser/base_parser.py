@@ -121,7 +121,7 @@ class Function(RegisteredFunction):
 
 def _register(cls, factory: Type[RegisteredFunction], **kwargs):
     def wrapper(func):
-        return functools.update_wrapper(factory(func, **kwargs), func)
+        return functools.update_wrapper(func, factory(func, **kwargs))
 
     # _register was called with parenthesis
     if cls is None:
