@@ -87,12 +87,18 @@ class TimesLiveParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
+            """TODO: Implement this function"""
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                lower_boundary_selector=XPath("//div[@class='wrap']//hr"),
-                upper_boundary_selector=XPath("//h1"),
-                caption_selector=XPath("./ancestor::figure//span[contains(@class, 'caption')]"),
-                author_selector=XPath("./ancestor::figure//span[contains(@class, 'credit')]"),
+                lower_boundary_selector=XPath("//article//hr"),
+                upper_boundary_selector=XPath("//article//h1"),
+                image_selector=XPath("//figure//img"),
+                caption_selector=XPath(
+                    "./ancestor::figure//figcaption"
+                ),
+                author_selector=XPath(
+                    "./ancestor::figure//span[@class='name'] | ./ancestor::figure//div[@class='author']"
+                ),
                 relative_urls=True,
             )
