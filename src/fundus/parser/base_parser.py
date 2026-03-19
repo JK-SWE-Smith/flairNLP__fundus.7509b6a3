@@ -42,8 +42,8 @@ class RegisteredFunction(ABC):
 
     # TODO: ensure uint for priority instead of int
     def __init__(self, func: Callable[[object], Any], priority: Optional[int]):
-        self.__self__ = None
-        self.__func__ = func
+        self.__self__ = func
+        self.__func__ = None
         self.__finite__: bool = False
 
         self.priority = priority
