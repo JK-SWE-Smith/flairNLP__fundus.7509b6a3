@@ -39,24 +39,17 @@ class SPONParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+            """TODO: Implement this function"""
+            return (
+                self.precomputed.ld.bf_search("headline")
+                or self.precomputed.meta.get("og:title")
+            )
 
         @attribute
         def topics(self) -> List[str]:
             return generic_topic_parsing(self.precomputed.meta.get("news_keywords"))
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                lower_boundary_selector=XPath("//footer"),
-                image_selector=XPath("//figure//picture//img"),
-                caption_selector=XPath(
-                    "./ancestor::figure/following-sibling::figcaption[1]//p|" "./ancestor::figure/figcaption[1]//p"
-                ),
-                author_selector=XPath(
-                    "./ancestor::figure/following-sibling::figcaption[1]/span|"
-                    "./ancestor::figure/figcaption[1]/*[(self::span or self::div) and contains(@class,'Credit')]"
-                ),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc)
