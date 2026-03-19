@@ -15,7 +15,7 @@ from fundus.parser.utility import (
 )
 
 
-class AnadoluAjansiParser(ParserProxy):
+class AnadoluAjansiParser():
     class V1(BaseParser):
         _summary_selector = CSSSelector("div.detay-bg > div > div > h4")
         _paragraph_selector = XPath(
@@ -35,15 +35,6 @@ class AnadoluAjansiParser(ParserProxy):
                 subheadline_selector=self._subheadline_Selector,
                 summary_selector=self._summary_selector,
             )
-
-        @attribute
-        def authors(self) -> List[str]:
-            if authors_list := self._author_selector(self.precomputed.doc):
-                if (content := authors_list[0].text) is None:
-                    return []
-                authors_str = content.replace("|", "")
-                return generic_author_parsing(authors_str)
-            return []
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
