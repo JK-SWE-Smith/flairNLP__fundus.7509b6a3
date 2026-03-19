@@ -28,15 +28,6 @@ class AnadoluAjansiParser(ParserProxy):
         _date_selector = CSSSelector("div.detay-bg > div > div > div > span.tarih")
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
-            return extract_article_body_with_selector(
-                self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                subheadline_selector=self._subheadline_Selector,
-                summary_selector=self._summary_selector,
-            )
-
-        @attribute
         def authors(self) -> List[str]:
             if authors_list := self._author_selector(self.precomputed.doc):
                 if (content := authors_list[0].text) is None:
