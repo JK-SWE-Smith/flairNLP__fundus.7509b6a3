@@ -99,11 +99,11 @@ class TageblattParser(ParserProxy):
             return []
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=CSSSelector("h1"),
-                author_selector=re.compile(r"(?i)(Foto|Bild)([:.])\s*(?P<credits>.*)"),
-                relative_urls=True,
+                author_selector=re.compile(r"(?i)(Foto|Bild):\s*(?P<credits>.*)"),
             )
