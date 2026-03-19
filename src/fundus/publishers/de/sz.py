@@ -32,6 +32,7 @@ class SZParser(ParserProxy):
 
         @attribute
         def authors(self) -> List[str]:
+            """TODO: Implement this function"""
             return generic_author_parsing(self.precomputed.ld.bf_search("author"))
 
         @attribute
