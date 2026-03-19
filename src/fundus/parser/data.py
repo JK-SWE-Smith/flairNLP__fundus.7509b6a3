@@ -569,9 +569,14 @@ class Image(DataclassSerializationMixin):
 
 
 class DOM:
+
     def __init__(self, root: lxml.html.HtmlElement):
+        """Initialize the DOM with a root HTML element."""
         self.root = root
-        self._depth_first_index = {element: i for i, element in enumerate(root.iter())}
 
     def get_index(self, node: lxml.html.HtmlElement) -> int:
-        return self._depth_first_index[node]
+        """Get the index of a node among its siblings."""
+        parent = node.getparent()
+        if parent is None:
+            return 0
+        return parent.index(node)
