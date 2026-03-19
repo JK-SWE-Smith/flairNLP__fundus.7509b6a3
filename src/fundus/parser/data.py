@@ -571,7 +571,7 @@ class Image(DataclassSerializationMixin):
 class DOM:
     def __init__(self, root: lxml.html.HtmlElement):
         self.root = root
-        self._depth_first_index = {element: i for i, element in enumerate(root.iter())}
+        self._depth_first_index = {element: i for i, element in enumerate(root.iter(), 1)}
 
     def get_index(self, node: lxml.html.HtmlElement) -> int:
         return self._depth_first_index[node]
