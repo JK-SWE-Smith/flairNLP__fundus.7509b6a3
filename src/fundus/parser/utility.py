@@ -315,6 +315,13 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
 def transform_breaks_to_tag(
     element: lxml.html.HtmlElement, tag: str = "p", replace: bool = False, **attribs: str
 ) -> None:
+
+    # split content on <br> tags
+    if not (paragraphs := get_paragraphs()):
+        return None
+
+    def generate_attrs() -> str:
+        return " ".join([f"{attribute}='{value}'" for attribute, value in attribs.items()]) if attribs else ""
     """Splits the content of <element> on <br> tags into paragraphs and wraps them in <tag> elements.
 
     If <element> is replaced, the previous attributes are attached to the new elements.
@@ -332,6 +339,10 @@ def transform_breaks_to_tag(
     if attribs:
         attribs = {re.sub(r"^__(.*?)__$", r"\1", key): value for key, value in attribs.items()}
 
+    wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
+
+    return None
+
     def get_paragraphs() -> List[str]:
         raw_html = lxml.etree.tostring(element, method="html", encoding="unicode")
         if match := re.match(r"^<[^>]*?>\s*(?P<content>.*?)\s*<[^>]*?>\s*$", raw_html, re.S):
@@ -339,20 +350,11 @@ def transform_breaks_to_tag(
             return list(filter(bool, (text.strip() for text in content.split("<br>"))))
         return []
 
-    def generate_attrs() -> str:
-        return " ".join([f"{attribute}='{value}'" for attribute, value in attribs.items()]) if attribs else ""
-
     def clear_element():
         for child in element:
             element.remove(child)
         element.tail = None
         element.text = None
-
-    # split content on <br> tags
-    if not (paragraphs := get_paragraphs()):
-        return None
-
-    wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
 
     if replace:
         if (parent := element.getparent()) is None:
@@ -372,8 +374,6 @@ def transform_breaks_to_tag(
         # add paragraphs to cleared element
         for paragraph in wrapped_paragraphs:
             element.append(lxml.html.fromstring(paragraph))
-
-    return None
 
 
 def strip_nodes_to_text(text_nodes: List[lxml.html.HtmlElement], join_on: str = "\n\n") -> Optional[str]:
