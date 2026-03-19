@@ -39,8 +39,6 @@ class TheNamibianParser(ParserProxy):
         @attribute
         def title(self) -> Optional[str]:
             title = self.precomputed.meta.get("og:title")
-            if title is not None:
-                return re.sub(self._title_substitution_pattern, "", title)
             return title
 
         @attribute
