@@ -39,7 +39,11 @@ class SPONParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+            """TODO: Implement this function"""
+            return (
+                self.precomputed.ld.bf_search("headline")
+                or self.precomputed.meta.get("og:title")
+            )
 
         @attribute
         def topics(self) -> List[str]:
