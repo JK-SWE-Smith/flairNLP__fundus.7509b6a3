@@ -16,46 +16,54 @@ from fundus.parser.utility import (
 
 
 class MotorSportMagazinParser(ParserProxy):
+
+
     class V1(BaseParser):
-        _paragraph_selector: CSSSelector = CSSSelector("section.article-body > p")
-        _summary_selector: CSSSelector = CSSSelector("p.teaser")
-        _subheadline_selector: CSSSelector = CSSSelector("section.article-body > h2")
+        _paragraph_selector: CSSSelector = CSSSelector(
+            'section.article-body > p')
+        _summary_selector: CSSSelector = CSSSelector('p.teaser')
+        _subheadline_selector: CSSSelector = CSSSelector(
+            'section.article-body > h2')
+        _title_selector: CSSSelector = CSSSelector('h1.headline')
+        _author_selector: CSSSelector = CSSSelector('span.author-name')
+        _date_selector: CSSSelector = CSSSelector('time[datetime]')
+        _topic_selector: CSSSelector = CSSSelector('meta[name="keywords"]')
+        _image_selector: CSSSelector = CSSSelector('section.article-body img')
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
+        def body(self) ->Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
+                self,
                 paragraph_selector=self._paragraph_selector,
-                summary_selector=self._summary_selector,
                 subheadline_selector=self._subheadline_selector,
+                summary_selector=self._summary_selector
             )
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            title_element = self._title_selector(self._html)
+            if title_element:
+                return title_element[0].text_content().strip()
+            return None
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.ld.bf_search("author"))
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self._html)
 
         @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
+        def publishing_date(self) ->Optional[datetime.datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self._html)
 
         @attribute
-        def topics(self) -> List[str]:
-            if self.precomputed.meta.get("news_keywords") is not None:
-                return generic_topic_parsing(self.precomputed.meta.get("news_keywords"))
-            else:
-                return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self._html)
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//*[not(self::figure)]/picture//img"),
-                caption_selector=XPath("(./ancestor::picture/following-sibling::figcaption)[1]"),
-                author_selector=re.compile(r"(?i),?\s*foto:(?P<credits>.+)"),
-                relative_urls=True,
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self._html, self._image_selector)
