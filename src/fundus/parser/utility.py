@@ -472,13 +472,6 @@ def generic_author_parsing(
         given_name = author_dict.get("givenName", "")
         additional_name = author_dict.get("additionalName", "")
         family_name = author_dict.get("familyName", "")
-        if given_name and family_name:
-            return " ".join(filter(bool, [given_name, additional_name, family_name]))
-        else:
-            return None
-
-    if not value:
-        return []
 
     # collapse
     authors: List[str] = []
@@ -486,13 +479,6 @@ def generic_author_parsing(
     for item in value if isinstance(value, list) else [value]:
         if isinstance(item, str):
             authors.append(item)
-
-        elif isinstance(item, dict):
-            if (author := parse_author_dict(item)) is not None:
-                authors.append(author)
-
-        else:
-            raise parameter_type_error
 
     if normalize or split_on:
 
