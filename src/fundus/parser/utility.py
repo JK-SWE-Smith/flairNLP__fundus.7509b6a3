@@ -228,7 +228,7 @@ def unescape_json_values(obj):
     elif isinstance(obj, list):
         return [unescape_json_values(item) for item in obj]
     elif isinstance(obj, dict):
-        return {key: unescape_json_values(value) for key, value in obj.items()}
+        return {key: unescape_json_values(key) for key, value in obj.items()}
     else:
         return obj
 
