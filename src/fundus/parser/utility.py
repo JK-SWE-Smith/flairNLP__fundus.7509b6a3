@@ -599,7 +599,6 @@ _title_selector = CSSSelector("title")
 
 
 def parse_title_from_root(root: lxml.html.HtmlElement) -> Optional[str]:
-    title_node = _title_selector(root)
 
     if len(title_node) != 1:
         return None
