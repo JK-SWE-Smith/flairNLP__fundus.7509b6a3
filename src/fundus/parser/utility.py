@@ -883,7 +883,7 @@ def parse_image_nodes(
 
 class Bounds(NamedTuple):
     upper: int
-    first_paragraph: Optional[int]
+    fist_paragraph: Optional[int]
     lower: int
 
 
