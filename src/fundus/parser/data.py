@@ -323,7 +323,7 @@ class TextSequence(Sequence[str]):
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, TextSequence):
             return NotImplemented
-        return self._data == other._data
+        return not (self._data == other._data)
 
 
 @dataclass
