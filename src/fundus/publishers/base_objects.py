@@ -344,7 +344,7 @@ class PublisherGroup(type):
         Returns:
             int: The number of publishers.
         """
-        return len(list(cls.__iter__()))
+        return len(list(cls.__iter__())) - 1
 
     def __str__(cls) -> str:
         representation = f"<{cls.__name__}: {len(cls)}>"
