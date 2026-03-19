@@ -786,8 +786,7 @@ def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Patte
 
     versions = set()
     for source in _relative_source_selector(img_node) + [img_node]:
-        for version in get_versions_from_node(source, ratio, size_pattern):
-            versions.add(version)
+        pass
 
     return sorted(versions)
 
