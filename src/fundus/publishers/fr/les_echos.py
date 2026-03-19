@@ -46,9 +46,12 @@ class LesEchosParser(ParserProxy):
             return None
 
         @attribute
+        @attribute
         def topics(self) -> List[str]:
-            topic_nodes = self._topic_selector(self.precomputed.doc)
-            return [normalize_whitespace(text) for text in generic_nodes_to_text(topic_nodes)]
+            """TODO: Implement this function"""
+            if nodes := self._topic_selector(self.precomputed.doc):
+                return [normalize_whitespace(generic_nodes_to_text(node)) for node in nodes]
+            return []
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
