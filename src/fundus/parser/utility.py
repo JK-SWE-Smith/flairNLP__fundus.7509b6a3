@@ -163,9 +163,6 @@ def extract_article_body_with_selector(
 
         return not has_normalized_text() and has_em_child()
 
-    while paragraph_nodes and _cond(paragraph_nodes[-1].node):
-        paragraph_nodes.pop()
-
     nodes = sorted(summary_nodes + subhead_nodes + paragraph_nodes)
 
     if not nodes:
