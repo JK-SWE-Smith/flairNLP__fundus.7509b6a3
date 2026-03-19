@@ -143,11 +143,10 @@ def extract_article_body_with_selector(
     # depth first index for each element in tree
     df_idx_by_ref = {element: i for i, element in enumerate(doc.iter())}
 
-    def extract_nodes(selector: XPath, node_type: Type[Node]) -> List[Node]:
-        if not selector and node_type:
-            raise ValueError("Both a selector and node type are required")
-
-        return [node for element in selector(doc) if (node := node_type(df_idx_by_ref[element], element))]
+    def extract_nodes(selector: XPath, node_type: Type[Node]) ->List[Node]:
+        """TODO: Implement this function"""
+        extracted = [node_type(position=df_idx_by_ref[node], node=node) for node in selector(doc)]
+        return sorted(extracted)
 
     summary_nodes = extract_nodes(summary_selector, SummaryNode) if summary_selector else []
     subhead_nodes = extract_nodes(subheadline_selector, SubheadNode) if subheadline_selector else []
