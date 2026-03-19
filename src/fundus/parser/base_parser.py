@@ -274,44 +274,6 @@ class BaseParser(ABC):
     def registered_functions(self) -> FunctionCollection:
         return FunctionCollection(*[func for func in self._sorted_registered_functions if isinstance(func, Function)])
 
-    def _base_setup(self, html: str) -> None:
-        doc = lxml.html.document_fromstring(html)
-        self.precomputed = Precomputed(html, doc, get_meta_content(doc), get_ld_content(doc))
-
-    def parse(self, html: str, error_handling: Literal["suppress", "catch", "raise"] = "raise") -> Dict[str, Any]:
-        # wipe existing precomputed
-        self._base_setup(html)
-
-        parsed_data = {}
-
-        for func in self._sorted_registered_functions:
-            attribute_name = re.sub(r"^_{1,2}([^_]*_?)$", r"\g<1>", func.__name__)
-
-            if isinstance(func, Function):
-                func()
-
-            elif isinstance(func, Attribute):
-                try:
-                    parsed_data[attribute_name] = func()
-                except Exception as err:
-                    if error_handling == "suppress":
-                        parsed_data[attribute_name] = func.__default__
-                        logger.info(
-                            f"Couldn't parse attribute {attribute_name!r} for "
-                            f"{self.precomputed.meta.get('og:url')!r}: {err!r}"
-                        )
-                    elif error_handling == "catch":
-                        parsed_data[attribute_name] = err
-                    elif error_handling == "raise":
-                        raise err
-                    else:
-                        raise ValueError(f"Invalid value {error_handling!r} for parameter <error_handling>")
-
-            else:
-                raise TypeError(f"Invalid type for {func}. Only subclasses of 'RegisteredFunction' are allowed")
-
-        return parsed_data
-
     def share(self, **kwargs):
         for key, value in kwargs.items():
             self.precomputed.cache[key] = value
