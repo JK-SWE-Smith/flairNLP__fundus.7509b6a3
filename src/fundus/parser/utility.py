@@ -798,14 +798,10 @@ class IndexedImageNode(NamedTuple):
     is_cover: bool
 
 
-def parse_image_nodes(
-    image_nodes: List[IndexedImageNode],
-    caption_selector: XPath,
-    alt_selector: XPath,
-    author_selector: Union[XPath, Pattern[str], List[Pattern[str]]],
-    domain: Optional[str] = None,
-    size_pattern: Optional[Pattern[str]] = None,
-) -> Iterator[Image]:
+def parse_image_nodes(image_nodes: List[IndexedImageNode], caption_selector:
+    XPath, alt_selector: XPath, author_selector: Union[XPath, Pattern[str],
+    List[Pattern[str]]], domain: Optional[str]=None, size_pattern: Optional
+    [Pattern[str]]=None) ->Iterator[Image]:
     """Extract urls, caption, description and authors from a list of <img> nodes
 
     Args:
@@ -821,64 +817,52 @@ def parse_image_nodes(
     Returns:
         List of Images
     """
+    for node in image_nodes:
+        img_element = node.content
 
-    def nodes_to_text(nodes: List[Union[lxml.html.HtmlElement, str]]) -> Optional[str]:
-        return " ".join(generic_nodes_to_text(nodes, normalize=True)) or None
+        # Get image versions (URLs with size info)
+        versions = parse_versions(img_element, size_pattern)
 
-    for position, node, is_cover in image_nodes:
-        # parse URLs
-        if not (versions := parse_versions(node, size_pattern)):
-            continue
+        # Get caption
+        caption_nodes = caption_selector(img_element)
+        caption = strip_nodes_to_text(list(caption_nodes)) if caption_nodes else None
 
-        # resolve relative URLs if domain is given
-        if domain is not None:
-            for version in versions:
-                version.url = urljoin(domain, version.url)
+        # Get description (alt text)
+        description_nodes = alt_selector(img_element)
+        description = strip_nodes_to_text(list(description_nodes)) if description_nodes else None
 
-        # parse caption
-        caption = nodes_to_text(caption_selector(node))
-
-        # parse description
-        description = nodes_to_text(alt_selector(node))
-
-        # parse authors
-
-        authors = []
-        if isinstance(author_selector, Pattern):
-            author_selector = [author_selector]
-
-        if isinstance(author_selector, list):
+        # Get author text based on selector type
+        author_text = None
+        if isinstance(author_selector, XPath):
+            author_nodes = author_selector(img_element)
+            if author_nodes:
+                author_text = author_nodes[0].text_content() if hasattr(author_nodes[0], 'text_content') else str(author_nodes[0])
+        elif isinstance(author_selector, Pattern):
+            # If it's a pattern, search for matches in the text content
+            text = img_element.text_content()
+            match = author_selector.search(text)
+            if match:
+                author_text = match.group(0)
+        elif isinstance(author_selector, list):
+            # If it's a list of patterns, try each one
+            text = img_element.text_content()
             for pattern in author_selector:
-                # author is part of the caption
-                if caption and (match := re.search(pattern, caption)):
-                    authors = [match.group("credits")]
-                    caption = re.sub(pattern, "", caption).strip() or None
-                elif description and (match := re.search(pattern, description)):
-                    authors = [match.group("credits")]
-                if authors:
+                match = pattern.search(text)
+                if match:
+                    author_text = match.group(0)
                     break
-        else:
-            # author is selectable as node
-            if author_nodes := author_selector(node):
-                authors = generic_nodes_to_text(author_nodes, normalize=True)
-        authors = image_author_parsing(authors)
 
-        try:
-            image = Image(
-                versions=versions,
-                caption=caption,
-                authors=authors,
-                description=description,
-                is_cover=is_cover,
-                position=position,
-            )
-        except ImageURLError as error:
-            if node.attrib.get("loading") == "lazy":
-                logger.debug(f"Skipping lazy loading image")
-            else:
-                logger.debug(error)
-        else:
-            yield image
+        # Parse authors using the existing function
+        authors = image_author_parsing(author_text) if author_text else []
+
+        # Create and yield Image object
+        yield Image(
+            versions=versions,
+            caption=caption,
+            description=description,
+            authors=authors,
+            is_cover=node.is_cover
+        )
 
 
 class Bounds(NamedTuple):
