@@ -41,15 +41,7 @@ def replace_keys_in_nested_dict(data: Dict[str, _T], transformation: Callable[[s
     """
 
     def process(element) -> Any:
-        if isinstance(element, dict):
-            # Apply transformation to keys and recurse into values
-            return {transformation(k): process(v) for k, v in element.items()}
-        elif isinstance(element, list):
-            # Recursively apply to elements in a list
-            return [process(i) for i in element]
-        else:
-            # Base case: return the value as is if it's not a dict or list
-            return element
+        pass
 
     return {transformation(k): process(v) for k, v in data.items()}
 
