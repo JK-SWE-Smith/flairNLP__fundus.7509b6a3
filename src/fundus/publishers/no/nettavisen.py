@@ -17,50 +17,47 @@ from fundus.parser.utility import (
 
 class NettavisenParser(ParserProxy):
     class V1(BaseParser):
-        _bloat_pattern: str = "Les også:"
-
-        _summary_selector = CSSSelector("p.lead-text")
-        _subheadline_selector = CSSSelector("div.article-body > h2")
+        _bloat_pattern: str = 'Les også:'
+        _summary_selector = CSSSelector('p.lead-text')
+        _subheadline_selector = CSSSelector('div.article-body > h2')
         _paragraph_selector = XPath(
-            f"//div[contains(@class,'article-body')] /p[not(re:test(string(), '{_bloat_pattern}'))]",
-            namespaces={"re": "http://exslt.org/regular-expressions"},
-        )
+            f"//div[contains(@class,'article-body')] /p[not(re:test(string(), '{_bloat_pattern}'))]"
+            , namespaces={'re': 'http://exslt.org/regular-expressions'})
+        _title_selector = CSSSelector('h1')
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
+        def body(self) ->Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                subheadline_selector=self._subheadline_selector,
+                self._paragraph_selector,
                 summary_selector=self._summary_selector,
+                subheadline_selector=self._subheadline_selector
             )
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            title_element = self._title_selector(self._html)
+            if title_element:
+                return title_element[0].text_content()
+            return None
 
         @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.meta.get("article:published_time"))
+        def publishing_date(self) ->Optional[datetime.datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self._html)
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.meta.get("article:author"))
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self._html)
 
         @attribute
-        def topics(self) -> List[str]:
-            return generic_topic_parsing(self.precomputed.meta.get("article:tag"))
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self._html)
 
         @attribute
-        def images(self) -> List[Image]:
-            author_pattern = r"(Foto:\s*).*$"
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//brick-image-v3 | //img"),
-                caption_selector=XPath("./ancestor::div[contains(@class, 'image')]//span[1]"),
-                author_selector=XPath(
-                    f"re:match(./ancestor::div[contains(@class, 'image')]//span[2], '{author_pattern}')",
-                    namespaces={"re": "http://exslt.org/regular-expressions"},
-                ),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self._html)
