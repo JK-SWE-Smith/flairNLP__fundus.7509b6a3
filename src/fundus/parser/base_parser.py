@@ -371,7 +371,7 @@ class ParserProxy(ABC):
             )
 
         mapping: Dict[date, _ParserCache] = {}
-        for versioned_parser in sorted(included_parsers, key=lambda parser: parser.VALID_UNTIL):
+        for versioned_parser in sorted(included_parsers, key=lambda parser: parser.VALID_UNTIL, reverse=True):
             validation_date: date
             if prev := mapping.get(validation_date := versioned_parser.VALID_UNTIL):  # type: ignore
                 raise ValueError(
