@@ -62,8 +62,7 @@ class CBCNewsParser(ParserProxy):
 
             # add subjects
             for subject in topic_dict.get("concepts"):
-                if (path := subject.get("path")) is not None:
-                    topic_list.append(re.sub(r".*/", "", path))
+                pass
 
             return topic_list
 
