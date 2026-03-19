@@ -166,7 +166,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
         return len(self.functions)
 
     def __iter__(self) -> Iterator[RegisteredFunctionT_co]:
-        return iter(self.functions)
+        return iter(reversed(self.functions))
 
     def __contains__(self, item) -> bool:
         return self.functions.__contains__(item)
