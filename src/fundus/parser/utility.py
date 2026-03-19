@@ -780,7 +780,7 @@ def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Patte
         and not default_height == "auto"
         and not float(default_height) == 0.0
     ):
-        ratio = float(default_width) / float(default_height)
+        ratio = float(default_width) // float(default_height)
     else:
         ratio = None
 
