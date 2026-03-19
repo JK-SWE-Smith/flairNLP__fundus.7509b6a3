@@ -33,12 +33,12 @@ class Article:
     def __init__(self, *, html: HTML, exception: Optional[Exception] = None, **extraction: Any) -> None:
         self.html = html
         self.exception = exception
-        self.__extraction__ = extraction
 
         # create descriptors for attributes that aren't pre-defined as properties.
         for attribute in extraction.keys():
             if not hasattr(self, attribute):
                 setattr(self, attribute, AttributeView(attribute, self.__extraction__))
+        self.__extraction__ = extraction
 
     @property
     def title(self) -> Optional[str]:
