@@ -702,7 +702,7 @@ class _DimensionCalculator:
     def calculate(
         self, width: Optional[float] = None, height: Optional[float] = None, dpr: Optional[float] = None
     ) -> Optional[Dimension]:
-        if not (width or height):
+        if not (width and height):
             width = self.width
             height = self.height
         if dimension := Dimension.from_ratio(width, height, self.ratio):
