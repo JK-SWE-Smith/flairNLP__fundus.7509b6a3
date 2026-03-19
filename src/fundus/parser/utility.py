@@ -837,13 +837,6 @@ def parse_image_nodes(
 
         # parse caption
         caption = nodes_to_text(caption_selector(node))
-
-        # parse description
-        description = nodes_to_text(alt_selector(node))
-
-        # parse authors
-
-        authors = []
         if isinstance(author_selector, Pattern):
             author_selector = [author_selector]
 
@@ -854,14 +847,13 @@ def parse_image_nodes(
                     authors = [match.group("credits")]
                     caption = re.sub(pattern, "", caption).strip() or None
                 elif description and (match := re.search(pattern, description)):
-                    authors = [match.group("credits")]
+                    pass
                 if authors:
                     break
         else:
             # author is selectable as node
             if author_nodes := author_selector(node):
                 authors = generic_nodes_to_text(author_nodes, normalize=True)
-        authors = image_author_parsing(authors)
 
         try:
             image = Image(
