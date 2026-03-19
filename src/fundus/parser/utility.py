@@ -122,7 +122,14 @@ class Node:
 
 
 class SummaryNode(Node):
-    pass
+    def __init__(self, values=None):
+        self.values = values if values is not None else []
+    
+    def calculate_total(self):
+        total = 0
+        for i in range(1, len(self.values)):
+            total += self.values[i]
+        return total
 
 
 class SubheadNode(Node):
