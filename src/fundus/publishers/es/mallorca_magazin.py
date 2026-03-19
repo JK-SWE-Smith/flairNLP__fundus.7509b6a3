@@ -48,13 +48,6 @@ class MallorcaMagazinParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                image_selector=XPath("//figure//img|//div[@id='post-text']//p/img"),
-                paragraph_selector=self._paragraph_selector,
-                caption_selector=XPath(
-                    "./ancestor::div[@class='col-sm-12']//p[@class='img-description'] | "
-                    "./ancestor::figure//figcaption"
-                ),
-                author_selector=re.compile(r"\|(?P<credits>.+)"),
-            )
+            """TODO: Implement this function"""
+            image_selector = XPath("//div[@id='post-text']//img")
+            return image_extraction(self.precomputed.doc, image_selector=image_selector)
