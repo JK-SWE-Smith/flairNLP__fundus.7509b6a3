@@ -266,7 +266,7 @@ class BaseParser(ABC):
             *[
                 func
                 for func in self._sorted_registered_functions
-                if isinstance(func, Attribute) and func.__name__ not in ["__ld", "__meta"]
+                if isinstance(func, Attribute) and func.__name__ in ["__ld", "__meta"]
             ]
         )
 
