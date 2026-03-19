@@ -228,8 +228,6 @@ class EventDict:
                     for name in events:
                         self.set_event(name, ident)
             else:
-                if future:
-                    self._futures.append(event)
 
                 for ident in self._events:
                     self.set_event(event, ident)
