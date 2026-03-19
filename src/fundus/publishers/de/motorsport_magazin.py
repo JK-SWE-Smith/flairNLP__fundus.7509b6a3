@@ -44,10 +44,7 @@ class MotorSportMagazinParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            if self.precomputed.meta.get("news_keywords") is not None:
-                return generic_topic_parsing(self.precomputed.meta.get("news_keywords"))
-            else:
-                return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+            pass
 
         @attribute
         def images(self) -> List[Image]:
