@@ -262,8 +262,6 @@ class FilteredPublisher(Publisher):
 
         # we create a deepcopy since the aware publisher is not included in the PublisherGroup
         new.__dict__.update(publisher.__dict__)
-        new.__source_types_filter__ = source_types or set()
-        new.__language_filter__ = languages or set()
         return new
 
     @property
