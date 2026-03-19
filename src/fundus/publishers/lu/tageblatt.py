@@ -92,11 +92,9 @@ class TageblattParser(ParserProxy):
             return self.precomputed.ld.bf_search("headline")
 
         @attribute
+        @attribute
         def topics(self) -> List[str]:
-            match = re.match(r"(?P<topic>[A-z]+)\s*\|", self.precomputed.meta.get("og:title", ""))
-            if match:
-                return generic_topic_parsing(match.group("topic"))
-            return []
+            return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
         def images(self) -> List[Image]:
