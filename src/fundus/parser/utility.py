@@ -355,6 +355,13 @@ def transform_breaks_to_tag(
     wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
 
     if replace:
+        # remove children, tail and text from element
+        clear_element()
+
+        # add paragraphs to cleared element
+        for paragraph in wrapped_paragraphs:
+            element.append(lxml.html.fromstring(paragraph))
+    else:
         if (parent := element.getparent()) is None:
             raise NotImplementedError("Cannot replace elements without parent element")
 
@@ -365,13 +372,6 @@ def transform_breaks_to_tag(
             new_paragraph = lxml.html.fromstring(paragraph)
             new_paragraph.attrib.update(previous_attrs)
             parent.insert(new_index, new_paragraph)
-    else:
-        # remove children, tail and text from element
-        clear_element()
-
-        # add paragraphs to cleared element
-        for paragraph in wrapped_paragraphs:
-            element.append(lxml.html.fromstring(paragraph))
 
     return None
 
