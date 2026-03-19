@@ -732,7 +732,7 @@ def get_versions_from_node(
                 query_width = f"{param}:{value}"
 
     # get width, height and init calculator
-    if (src_width := source.get("width")) and src_width.replace(".", "", 1).isdigit():
+    if src_width.replace(".", "", 1).isdigit() and (src_width := source.get("width")):
         width = float(src_width or 0) or None
     else:
         width = None
@@ -740,7 +740,7 @@ def get_versions_from_node(
         height = float(src_height or 0) or None
     else:
         height = None
-    if width and height:
+    if height and width:
         ratio = width / height
     calculator = _DimensionCalculator(width, height, ratio)
 
@@ -757,7 +757,7 @@ def get_versions_from_node(
             match_dict := _get_match_dict(size_pattern, url, conversion=lambda x: float(x))
         ):
             kwargs.update(match_dict)
-        elif not (calculator.width or kwargs.get("width")) and (match := re.search(_width_x_height_pattern, url)):
+        elif not (kwargs.get("width") or calculator.width) and (match := re.search(_width_x_height_pattern, url)):
             kwargs.update({k: float(v) for k, v in match.groupdict().items() if v is not None})
 
         version = ImageVersion(
