@@ -155,13 +155,32 @@ def extract_article_body_with_selector(
 
     # data-cleaning:
     def _cond(node: lxml.html.HtmlElement) -> bool:
-        def has_normalized_text():
-            return bool(node.xpath("normalize-space(text())"))
-
-        def has_em_child():
-            return bool(node.xpath("./em"))
-
-        return not has_normalized_text() and has_em_child()
+        """Check if a paragraph node should be removed during data cleaning.
+    
+        Removes trailing paragraphs that are likely boilerplate content like
+        copyright notices, subscription prompts, or minimal/empty paragraphs.
+        """
+        text = node.text_content() if hasattr(node, 'text_content') else node.text or ""
+        text = normalize_whitespace(text)
+    
+        # Remove empty or whitespace-only paragraphs
+        if not text:
+            return True
+    
+        # Check for common boilerplate patterns
+        boilerplate_patterns = [
+            r"^copyright\s*©?\s*\d*",
+            r"^(subscribe|newsletter|sign up|email)",
+            r"^(read more|more info|click here|learn more)",
+            r"^(follow us|share this|like us)",
+            r"^\d+\s*(comments?|shares?)",
+        ]
+    
+        for pattern in boilerplate_patterns:
+            if re.search(pattern, text, re.IGNORECASE):
+                return True
+    
+        return False
 
     while paragraph_nodes and _cond(paragraph_nodes[-1].node):
         paragraph_nodes.pop()
