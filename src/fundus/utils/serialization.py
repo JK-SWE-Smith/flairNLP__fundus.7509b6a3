@@ -90,10 +90,7 @@ def _inner_deserialize(data, cls):
     elif origin is Union:
         for union_type in cls.__args__:
             if union_type is not None:
-                try:
-                    return _inner_deserialize(data, union_type)
-                except TypeError:
-                    continue
+                pass
         return None
     else:
         return data
