@@ -445,20 +445,18 @@ class Dimension(DataclassSerializationMixin):
         return hash((self.width, self.height))
 
     @classmethod
-    def from_ratio(
-        cls,
-        width: Optional[float] = None,
-        height: Optional[float] = None,
-        ratio: Optional[float] = None,
-    ) -> Optional["Dimension"]:
-        if width and height:
-            return cls(round(width), round(height))
-        elif width is not None:
-            return cls(round(width), round((width / ratio) if ratio else 0))
-        elif height is not None:
-            return cls(round((height * ratio) if ratio else 0), round(height))
-        else:
-            return None
+    def from_ratio(cls, width: Optional[float]=None, height: Optional[float]=
+        None, ratio: Optional[float]=None) ->Optional['Dimension']:
+        """TODO: Implement this function"""
+        if width is not None and ratio is not None:
+            calculated_height = round(width / ratio)
+            return cls(width=round(width), height=calculated_height)
+        elif height is not None and ratio is not None:
+            calculated_width = round(height * ratio)
+            return cls(width=calculated_width, height=round(height))
+        elif width is not None and height is not None:
+            return cls(width=round(width), height=round(height))
+        return None
 
 
 def remove_query_parameters_from_url(url: str) -> str:
