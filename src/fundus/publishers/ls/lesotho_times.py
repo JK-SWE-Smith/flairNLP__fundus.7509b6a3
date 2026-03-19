@@ -47,9 +47,24 @@ class LesothoTimesParser(ParserProxy):
             )
 
         @attribute
+        @attribute
         def title(self) -> Optional[str]:
-            if title := self.precomputed.meta.get("og:title"):
-                return title.replace("- Lesotho Times", "").strip()
+            """Returns the article title"""
+            # Try to get title from h1 in header
+            title_elements = self.precomputed.doc.xpath("//header//h1")
+            if title_elements:
+                return generic_nodes_to_text(title_elements)
+    
+            # Try h1 anywhere on the page
+            title_elements = self.precomputed.doc.xpath("//h1")
+            if title_elements:
+                return generic_nodes_to_text(title_elements)
+    
+            # Fallback to meta og:title
+            og_title = self.precomputed.doc.xpath("//meta[@property='og:title']/@content")
+            if og_title:
+                return og_title[0]
+    
             return None
 
         @attribute
