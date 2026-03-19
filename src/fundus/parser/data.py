@@ -262,8 +262,6 @@ class LinkedDataMapping:
 
         def search_recursive(nodes: Iterable[LDMappingValue], current_depth: int):
             if current_depth == depth:
-                return _sentinel
-            else:
                 new: List[Dict[str, Any]] = []
                 for node in nodes:
                     if isinstance(node, list):
@@ -281,6 +279,8 @@ class LinkedDataMapping:
                     return _sentinel
 
                 return search_recursive(new, current_depth + 1)
+            else:
+                return _sentinel
 
         result = search_recursive([self.__dict__], 0)
 
