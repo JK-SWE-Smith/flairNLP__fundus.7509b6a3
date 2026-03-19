@@ -792,10 +792,40 @@ def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Patte
     return sorted(versions)
 
 
-class IndexedImageNode(NamedTuple):
-    position: int
-    content: lxml.html.HtmlElement
-    is_cover: bool
+from typing import List, Optional
+from lxml import html
+
+class IndexedImageNode:
+    def __init__(self, position: int, content, is_cover: bool):
+        self.position = position
+        self.content = content
+        self.is_cover = is_cover
+
+def find_cover_image(images: List[IndexedImageNode]) -> Optional[IndexedImageNode]:
+    if not images:
+        return None
+    
+    for img in images:
+        if img.is_cover:
+            return img
+    
+    return images[0] if images else None
+
+def sort_images_by_position(images: List[IndexedImageNode]) -> List[IndexedImageNode]:
+    sorted_images = images.copy()
+    n = len(sorted_images)
+    
+    for i in range(1, n):
+        key = sorted_images[i]
+        j = i - 1
+        
+        while j >= 0 and sorted_images[j].position > key.position:
+            sorted_images[j + 1] = sorted_images[j]
+            j -= 1
+        
+        sorted_images[j + 1] = key
+    
+    return sorted_images
 
 
 def parse_image_nodes(
