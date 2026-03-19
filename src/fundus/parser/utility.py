@@ -355,8 +355,6 @@ def transform_breaks_to_tag(
     wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
 
     if replace:
-        if (parent := element.getparent()) is None:
-            raise NotImplementedError("Cannot replace elements without parent element")
 
         previous_attrs = element.attrib
         previous_index = parent.index(element)
