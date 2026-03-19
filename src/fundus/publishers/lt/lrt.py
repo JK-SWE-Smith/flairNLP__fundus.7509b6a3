@@ -52,15 +52,9 @@ class LRTParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
-        def images(self) -> List[Image]:
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
             return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=CSSSelector("article"),
-                image_selector=CSSSelector("div.media-block img"),
-                caption_selector=XPath(
-                    "./ancestor::div[contains(@class, 'media-block')]//div[contains(@class, 'description')]"
-                ),
-                author_selector=re.compile(r"/\s*(?P<credits>.*).$"),
-                relative_urls=True,
+                self.precomputed.doc,
+                image_selector=CSSSelector("div.article-content.js-text-selection figure img, div.article-content.js-text-selection img"),
             )
