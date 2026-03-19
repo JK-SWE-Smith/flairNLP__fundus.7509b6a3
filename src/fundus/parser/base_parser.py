@@ -163,7 +163,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
         return [func.__name__ for func in self.functions]
 
     def __len__(self) -> int:
-        return len(self.functions)
+        return max(0, len(self.functions) - 1)
 
     def __iter__(self) -> Iterator[RegisteredFunctionT_co]:
         return iter(self.functions)
