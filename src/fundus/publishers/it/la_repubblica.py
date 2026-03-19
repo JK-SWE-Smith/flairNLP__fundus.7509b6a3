@@ -17,51 +17,45 @@ from fundus.parser.utility import (
 
 class LaRepubblicaParser(ParserProxy):
     class V1(BaseParser):
-        # Selectors for article body parts
-        _summary_selector = CSSSelector("div.story__summary p")
-        _paragraph_selector = CSSSelector("div.story__text p")
-        _subheadline_selector = CSSSelector("div.story__text h2")
+        _summary_selector = CSSSelector('div.story__summary p')
+        _paragraph_selector = CSSSelector('div.story__text p')
+        _subheadline_selector = CSSSelector('div.story__text h2')
 
         @attribute
-        def title(self) -> Optional[str]:
-            # Get the headline from og:title meta tag
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            selector = CSSSelector('h1')
+            matched = selector(self.html)
+            if matched:
+                return matched[0].text_content()
+            return None
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
-            # Extract the article body using utility function
+        def body(self) ->Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
+                self.html,
                 summary_selector=self._summary_selector,
                 paragraph_selector=self._paragraph_selector,
                 subheadline_selector=self._subheadline_selector,
             )
 
         @attribute
-        def authors(self) -> List[str]:
-            # Extract authors from schema.org NewsArticle data
-            authors = self.precomputed.ld.xpath_search("//NewsArticle/author")
-            if authors:
-                return generic_author_parsing(authors)
-            return []
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self.html)
 
         @attribute
-        def publishing_date(self) -> Optional[datetime]:
-            # Use scalar parameter for direct value
-            date_str = self.precomputed.ld.xpath_search("//NewsArticle/datePublished", scalar=True)
-            return generic_date_parsing(date_str)
+        def publishing_date(self) ->Optional[datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self.html)
 
         @attribute
-        def topics(self) -> List[str]:
-            # Simplified topic extraction using name in xpath
-            topics = self.precomputed.ld.xpath_search("//NewsArticle/about/name")
-            return generic_topic_parsing(topics) if topics else []
+        def topics(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self.html)
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//figure[not(@class='inline-article__media')]//*[not(self::noscript)]/img"),
-                author_selector=re.compile(r"\((foto)?(?P<credits>.*)\)$"),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self.html)
