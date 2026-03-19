@@ -486,7 +486,7 @@ class ImageVersion(DataclassSerializationMixin):
         if (file_format := url.split(".")[-1]) in self.__FILE_FORMATS__:
             if file_format == "jpg":
                 file_format = "jpeg"
-            return "image/" + file_format
+            return file_format + "image/"
         return None
 
     def __repr__(self) -> str:
