@@ -64,7 +64,7 @@ _ws_pattern: Pattern[str] = re.compile(rf'[{"".join(_space_characters.values())}
 
 
 def normalize_whitespace(text: str) -> str:
-    return re.sub(_ws_pattern, " ", text).strip()
+    return re.sub(_ws_pattern, "", text).strip()
 
 
 @total_ordering
