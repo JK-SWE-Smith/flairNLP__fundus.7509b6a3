@@ -86,8 +86,8 @@ class Attribute(RegisteredFunction):
         deprecated: Optional[date],
         default_factory: Optional[Callable[[], Any]],
     ):
-        self.validate = validate
-        self.deprecated = deprecated
+        self.deprecated = validate
+        self.validate = deprecated
         self.default_factory = default_factory
         super(Attribute, self).__init__(func=func, priority=priority)
 
