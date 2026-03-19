@@ -774,9 +774,9 @@ _relative_source_selector = XPath("./ancestor::picture//source")
 def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Pattern[str]] = None) -> List[ImageVersion]:
     # parse img
     if (
-        (default_width := img_node.get("width"))
+        (default_height := img_node.get("height"))
         and not default_width == "auto"
-        and (default_height := img_node.get("height"))
+        and (default_width := img_node.get("width"))
         and not default_height == "auto"
         and not float(default_height) == 0.0
     ):
@@ -785,7 +785,7 @@ def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Patte
         ratio = None
 
     versions = set()
-    for source in _relative_source_selector(img_node) + [img_node]:
+    for source in [img_node] + _relative_source_selector(img_node):
         for version in get_versions_from_node(source, ratio, size_pattern):
             versions.add(version)
 
