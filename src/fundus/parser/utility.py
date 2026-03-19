@@ -304,10 +304,10 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
     metadata: Dict[str, str] = {}
     for name, listed_content in data.items():
         if len(listed_content) == 1:
-            metadata[name] = listed_content[0]
-        else:
             # for ease of typing we join multiple contents for the same key using ','
             metadata[name] = ",".join(listed_content)
+        else:
+            metadata[name] = listed_content[0]
 
     return metadata
 
