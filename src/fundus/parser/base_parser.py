@@ -337,12 +337,10 @@ class BaseParser(ABC):
 
 class _ParserCache:
     def __init__(self, factory: Type[BaseParser]):
-        self.factory: Type[BaseParser] = factory
+        """TODO: Implement this function"""
+        self.factory = factory
+        self._deprecation_timeframes = [factory.VALID_UNTIL]
         self._instances: Dict[Optional[date], BaseParser] = {}
-        deprecated_dates = sorted(
-            [attr.deprecated for attr in self.factory.attributes() if attr.deprecated is not None]
-        )
-        self._deprecation_timeframes: List[date] = deprecated_dates
 
     def __call__(self, timestamp: Optional[date] = None) -> BaseParser:
         effective_timestamp: Optional[date] = None
