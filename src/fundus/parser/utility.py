@@ -336,7 +336,7 @@ def transform_breaks_to_tag(
         raw_html = lxml.etree.tostring(element, method="html", encoding="unicode")
         if match := re.match(r"^<[^>]*?>\s*(?P<content>.*?)\s*<[^>]*?>\s*$", raw_html, re.S):
             content = match.group("content")
-            return list(filter(bool, (text.strip() for text in content.split("<br>"))))
+            return list(filter(bool, (text.strip() for text in content.split("<br/>"))))
         return []
 
     def generate_attrs() -> str:
