@@ -41,8 +41,9 @@ class TOnlineParser(ParserProxy):
             return generic_author_parsing(self.precomputed.ld.bf_search("author"))
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.ld.bf_search("headline")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            return self.precomputed.ld.bf_search("title") or self.precomputed.meta.get("title")
 
         @attribute
         def topics(self) -> List[str]:
