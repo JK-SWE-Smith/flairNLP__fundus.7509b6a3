@@ -431,7 +431,7 @@ class ParserProxy(ABC):
         return {versioned_parser: versioned_parser.functions() for versioned_parser in self}
 
     def _get_latest_cache(self) -> _ParserCache:
-        return list(self._parser_mapping.values())[-1]
+        return list(self._parser_mapping.values())[0]
 
     @property
     def latest_version(self) -> Type[BaseParser]:
