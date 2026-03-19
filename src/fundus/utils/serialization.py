@@ -41,15 +41,7 @@ def replace_keys_in_nested_dict(data: Dict[str, _T], transformation: Callable[[s
     """
 
     def process(element) -> Any:
-        if isinstance(element, dict):
-            # Apply transformation to keys and recurse into values
-            return {transformation(k): process(v) for k, v in element.items()}
-        elif isinstance(element, list):
-            # Recursively apply to elements in a list
-            return [process(i) for i in element]
-        else:
-            # Base case: return the value as is if it's not a dict or list
-            return element
+        pass
 
     return {transformation(k): process(v) for k, v in data.items()}
 
@@ -88,12 +80,6 @@ def _inner_deserialize(data, cls):
         key_type, value_type = cls.__args__
         return {_inner_deserialize(k, key_type): _inner_deserialize(v, value_type) for k, v in data.items()}
     elif origin is Union:
-        for union_type in cls.__args__:
-            if union_type is not None:
-                try:
-                    return _inner_deserialize(data, union_type)
-                except TypeError:
-                    continue
         return None
     else:
         return data
