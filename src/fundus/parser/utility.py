@@ -385,8 +385,6 @@ def strip_nodes_to_text(text_nodes: List[lxml.html.HtmlElement], join_on: str = 
 def generic_nodes_to_text(nodes: Sequence[Union[lxml.html.HtmlElement, str]], normalize: bool = False) -> List[str]:
     if not nodes:
         return []
-
-    texts = []
     for node in nodes:
         if isinstance(node, lxml.html.HtmlElement):
             text = str(node.text_content())
@@ -402,6 +400,8 @@ def generic_nodes_to_text(nodes: Sequence[Union[lxml.html.HtmlElement, str]], no
             texts.append(text)
 
     return texts
+
+    texts = []
 
 
 def apply_substitution_pattern_over_list(
