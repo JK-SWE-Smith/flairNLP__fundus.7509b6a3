@@ -76,13 +76,19 @@ class IlGiornaleParser(ParserProxy):
             return []
 
         @attribute
+        @attribute
         def publishing_date(self) -> Optional[datetime]:
-            # Try JSON-LD first
-            date_str = self.precomputed.ld.xpath_search("//NewsArticle/datePublished", scalar=True)
-            if not date_str:
-                # Fallback to meta tags
-                date_str = self.precomputed.meta.get("article:published_time")
-            return generic_date_parsing(date_str)
+            # Try to get datePublished from JSON-LD
+            date_published = self.precomputed.ld.xpath_search("//NewsArticle/datePublished", scalar=True)
+            if date_published:
+                return generic_date_parsing([date_published])
+    
+            # Fallback to dateModified
+            date_modified = self.precomputed.ld.xpath_search("//NewsArticle/dateModified", scalar=True)
+            if date_modified:
+                return generic_date_parsing([date_modified])
+    
+            return None
 
         @attribute
         def topics(self) -> List[str]:
