@@ -88,12 +88,6 @@ def _inner_deserialize(data, cls):
         key_type, value_type = cls.__args__
         return {_inner_deserialize(k, key_type): _inner_deserialize(v, value_type) for k, v in data.items()}
     elif origin is Union:
-        for union_type in cls.__args__:
-            if union_type is not None:
-                try:
-                    return _inner_deserialize(data, union_type)
-                except TypeError:
-                    continue
         return None
     else:
         return data
