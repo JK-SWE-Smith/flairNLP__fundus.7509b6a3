@@ -418,14 +418,7 @@ class Dimension(DataclassSerializationMixin):
     height: int
 
     def __mul__(self, other: Union[float, int]) -> "Dimension":
-        if isinstance(other, int):
-            return Dimension(self.width * other, self.height * other)
-        elif isinstance(other, float):
-            return Dimension(round(self.width * other), round(self.height * other))
-        else:
-            raise NotImplementedError(
-                f"'*' is not defined between {type(self).__name__!r} and {type(other).__name__!r}"
-            )
+        pass
 
     def __rmul__(self, other: Union[float, int]) -> "Dimension":
         return self.__mul__(other)
