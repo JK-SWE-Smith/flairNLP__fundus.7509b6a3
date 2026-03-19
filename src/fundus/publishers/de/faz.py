@@ -26,21 +26,8 @@ class FAZParser(ParserProxy):
         _author_selector = CSSSelector(".atc-MetaAuthor")
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
-            return extract_article_body_with_selector(
-                self.precomputed.doc,
-                summary_selector=self._summary_selector,
-                subheadline_selector=self._subheadline_selector,
-                paragraph_selector=self._paragraph_selector,
-            )
-
-        @attribute
         def topics(self) -> List[str]:
             return generic_topic_parsing(self.precomputed.meta.get("keywords"))
-
-        @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
 
         @attribute
         def authors(self) -> List[str]:
@@ -53,10 +40,6 @@ class FAZParser(ParserProxy):
                     # but cities are not
                     author_nodes = [node for node in author_nodes if next(node.iterchildren(tag="a"), None) is not None]
                 return [text for node in author_nodes if "F.A.Z" not in (text := node.text_content())]
-
-        @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
 
         # As of now, images can't be implemented for FAZ, since they are not crawled by CC-Bot
 
