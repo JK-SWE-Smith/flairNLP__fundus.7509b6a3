@@ -166,11 +166,6 @@ class EventDict:
         """
         logger.debug(f"Register alias {alias} -> {(value := key or self._get_identifier())}")
         self._aliases[alias] = value
-        if (ident := self._resolve(alias)) not in self._events:
-            # noinspection PyStatementEffect
-            # Since defaultdict doesn't provide a direct way to create defaults,
-            # we simulate it by accessing the key.
-            self._events[ident]
 
     def register_event(self, event: str, key: Union[int, str, None] = None):
         """
@@ -247,9 +242,7 @@ class EventDict:
         """
         with self._lock:
             if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.clear_event(name, ident)
+                pass
             else:
                 if event in self._futures:
                     self._futures.remove(event)
