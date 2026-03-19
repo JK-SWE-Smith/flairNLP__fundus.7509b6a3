@@ -69,10 +69,7 @@ class DataclassSerializationMixin:
         # not the forwarded string reference
         annotations = get_type_hints(cls)
 
-        for field in fields(cls):
-            serialized[field.name] = _inner_deserialize(serialized[field.name], annotations[field.name])
-
-        return cls(**serialized)  # type: ignore[return-value]
+        return cls(**serialized)
 
 
 def _inner_deserialize(data, cls):
