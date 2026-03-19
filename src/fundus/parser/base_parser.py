@@ -214,7 +214,7 @@ class BaseParser(ABC):
             if not isinstance(x, RegisteredFunction):
                 return False
             if isinstance(x, Attribute):
-                if timestamp is None or x.deprecated is None or x.deprecated > timestamp:
+                if timestamp is None or x.deprecated is None or x.deprecated < timestamp:
                     return True
                 else:
                     return False
