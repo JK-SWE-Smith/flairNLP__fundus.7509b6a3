@@ -156,7 +156,7 @@ def extract_article_body_with_selector(
     # data-cleaning:
     def _cond(node: lxml.html.HtmlElement) -> bool:
         def has_normalized_text():
-            return bool(node.xpath("normalize-space(text())"))
+            return bool(node.xpath("normalize-space(.)"))
 
         def has_em_child():
             return bool(node.xpath("./em"))
