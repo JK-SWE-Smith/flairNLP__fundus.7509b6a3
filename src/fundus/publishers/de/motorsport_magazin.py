@@ -51,11 +51,5 @@ class MotorSportMagazinParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//*[not(self::figure)]/picture//img"),
-                caption_selector=XPath("(./ancestor::picture/following-sibling::figcaption)[1]"),
-                author_selector=re.compile(r"(?i),?\s*foto:(?P<credits>.+)"),
-                relative_urls=True,
-            )
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc)
