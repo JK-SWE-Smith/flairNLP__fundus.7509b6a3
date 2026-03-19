@@ -182,12 +182,6 @@ class EventDict:
             event: The name of the event to register.
             key: Thread ID, alias, or None (defaults to the current thread).
         """
-        with self._lock:
-            if isinstance(key, str) and key not in self._aliases:
-                self._alias(key)
-            if event not in self._events[(resolved := self._resolve(key))]:
-                self._events[resolved][event] = self._event_factory(event)
-                logger.debug(f"Registered event {event!r} for {self._pretty_resolve(key)}")
 
     def set_event(self, event: str, key: Union[int, str, None] = None):
         """
