@@ -129,7 +129,6 @@ class LinkedDataMapping:
         return tmp
 
     def __as_xml__(self) -> lxml.etree.Element:
-        pattern = re.compile("|".join(map(re.escape, self.__xml_transformation_table__.keys())))
 
         def to_unicode_characters(text: str) -> str:
             return pattern.sub(lambda match: self.__xml_transformation_table__[match.group(0)], text)
