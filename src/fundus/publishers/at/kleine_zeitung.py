@@ -38,23 +38,15 @@ class KleineZeitungParser(ParserProxy):
             return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.ld.xpath_search("NewsArticle/headline", scalar=True)
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            return self.precomputed.ld.bf_search("title")
 
         @attribute
         def topics(self) -> List[str]:
             return generic_topic_parsing(self.precomputed.meta.get("keywords"))
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                image_selector=XPath("//figure//img|//div[contains(@class, 'not-prose') or @class=' mb-0']/img"),
-                paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//h1"),
-                caption_selector=XPath(
-                    "./ancestor::figure//*[self::figcaption or contains(@class, 'md:hidden')]|"
-                    "./ancestor::div[contains(@class, 'not-prose') or @class=' mb-0']//small"
-                ),
-                author_selector=re.compile(r"©(?P<credits>.*?)$"),
-            )
+            return image_extraction(self.precomputed.doc)
