@@ -185,6 +185,7 @@ class LinkedDataMapping:
         Returns:
             An ordered list of search results or an optional "scalar" result
         """
+        import collections
 
         if isinstance(query, str):
             query = XPath(query)
@@ -204,11 +205,13 @@ class LinkedDataMapping:
 
         nodes = query(self.__as_xml__())
 
-        results = {}
+        results = collections.defaultdict(list)
 
         for i, node in enumerate(nodes):
             xml = f"<result{i}>" + node2string(node) + f"</result{i}>"
-            results.update(replace_keys_in_nested_dict(xmltodict.parse(xml), to_original_characters))
+            parsed = replace_keys_in_nested_dict(xmltodict.parse(xml), to_original_characters)
+            for key, value in parsed.items():
+                results[key].append(value)
 
         values = list(filter(bool, results.values()))
 
