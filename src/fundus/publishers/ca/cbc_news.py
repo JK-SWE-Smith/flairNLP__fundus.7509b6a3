@@ -54,8 +54,6 @@ class CBCNewsParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            if not (topic_dict := self.precomputed.ld.bf_search("keywords")):
-                return []
 
             # add locations
             topic_list = [topic for location in topic_dict.get("tags") if (topic := location.get("name")) is not None]
@@ -66,15 +64,10 @@ class CBCNewsParser(ParserProxy):
                     topic_list.append(re.sub(r".*/", "", path))
 
             return topic_list
+            if not (topic_dict := self.precomputed.ld.bf_search("keywords")):
+                return []
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//div[@data-cy='storyWrapper']"),
-                caption_selector=XPath(
-                    "./ancestor::figure//figcaption | ./ancestor::span[contains(@class,'mediaEmbed')]/span"
-                ),
-                author_selector=re.compile(r"\((?P<credits>.*?)\)$"),
-            )
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.ld.bf_search("image"))
