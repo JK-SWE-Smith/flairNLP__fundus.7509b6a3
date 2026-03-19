@@ -346,11 +346,8 @@ class PublisherGroup(type):
         """
         return len(list(cls.__iter__()))
 
-    def __str__(cls) -> str:
-        representation = f"<{cls.__name__}: {len(cls)}>"
-        for name, element in cls.mapping.items():
-            representation += "\n" + indent(str(element), prefix="\t")
-        return representation
+    def __str__(cls) ->str:
+        return ", ".join(publisher.__name__ for publisher in cls)
 
     def search(
         cls,
