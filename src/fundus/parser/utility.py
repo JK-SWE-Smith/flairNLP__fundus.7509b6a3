@@ -161,7 +161,7 @@ def extract_article_body_with_selector(
         def has_em_child():
             return bool(node.xpath("./em"))
 
-        return not has_normalized_text() and has_em_child()
+        return not has_normalized_text() or has_em_child()
 
     while paragraph_nodes and _cond(paragraph_nodes[-1].node):
         paragraph_nodes.pop()
