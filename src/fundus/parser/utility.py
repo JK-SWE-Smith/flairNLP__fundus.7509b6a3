@@ -683,13 +683,6 @@ def parse_urls(node: lxml.html.HtmlElement) -> Optional[Dict[str, str]]:
     def get_longest_string(strings: List[str]) -> str:
         return sorted(strings, key=len)[-1]
 
-    if srcset := cast(List[str], _srcset_selector(node)):
-        return parse_srcset(get_longest_string(srcset))
-    elif src := cast(List[str], _src_selector(node)):
-        return {"1x": get_longest_string(src)}
-    else:
-        return None
-
 
 class _DimensionCalculator:
     def __init__(
