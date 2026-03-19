@@ -224,9 +224,7 @@ class EventDict:
         """
         with self._lock:
             if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.set_event(name, ident)
+                pass
             else:
                 if future:
                     self._futures.append(event)
