@@ -385,8 +385,6 @@ class ParserProxy(ABC):
     def __call__(self, crawl_date: Optional[Union[datetime, date]] = None) -> BaseParser:
         if crawl_date is None:
             return self._get_latest_cache()()
-
-        parsed_date = crawl_date.date() if isinstance(crawl_date, datetime) else crawl_date
         parser_cache: _ParserCache
         try:
             _, parser_cache = next(itertools.dropwhile(lambda x: x[0] < parsed_date, self._parser_mapping.items()))
