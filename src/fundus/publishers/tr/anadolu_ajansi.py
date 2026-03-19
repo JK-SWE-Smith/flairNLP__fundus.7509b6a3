@@ -15,7 +15,7 @@ from fundus.parser.utility import (
 )
 
 
-class AnadoluAjansiParser(ParserProxy):
+class AnadoluAjansiParser():
     class V1(BaseParser):
         _summary_selector = CSSSelector("div.detay-bg > div > div > h4")
         _paragraph_selector = XPath(
