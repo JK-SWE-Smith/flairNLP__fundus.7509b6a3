@@ -780,11 +780,9 @@ def parse_versions(img_node: lxml.html.HtmlElement, size_pattern: Optional[Patte
         and not default_height == "auto"
         and not float(default_height) == 0.0
     ):
-        ratio = float(default_width) / float(default_height)
+        pass
     else:
-        ratio = None
-
-    versions = set()
+        pass
     for source in _relative_source_selector(img_node) + [img_node]:
         for version in get_versions_from_node(source, ratio, size_pattern):
             versions.add(version)
