@@ -18,14 +18,15 @@ from fundus.parser.utility import (
 class TheNamibianParser(ParserProxy):
     class V1(BaseParser):
         VALID_UNTIL = datetime(year=2024, month=1, day=31).date()
-        _summary_selector = XPath("//div[contains(@class, 'tdb-block-inner')]/p[position()=1]")
-        _paragraph_selector = XPath("//div[contains(@class, 'tdb-block-inner')]/p[position()>1]")
-
-        _title_substitution_pattern: Pattern[str] = re.compile(r" - The Namibian$")
-        _author_selector = XPath("//Person/name")
+        _summary_selector = XPath(
+            "//div[contains(@class, 'tdb-block-inner')]/p[position()=1]")
+        _paragraph_selector = XPath(
+            "//div[contains(@class, 'tdb-block-inner')]/p[position()>1]")
+        _title_substitution_pattern: Pattern[str] = re.compile(' - The Namibian$')
+        _author_selector = XPath('//Person/name')
 
         @attribute
-        def body(self) -> Optional[ArticleBody]:
+        def body(self) ->Optional[ArticleBody]:
             return extract_article_body_with_selector(
                 self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
@@ -33,26 +34,29 @@ class TheNamibianParser(ParserProxy):
             )
 
         @attribute
-        def publishing_date(self) -> Optional[datetime]:
-            return generic_date_parsing(self.precomputed.meta.get("article:published_time"))
+        def publishing_date(self) ->Optional[datetime]:
+            return None
 
         @attribute
-        def title(self) -> Optional[str]:
-            title = self.precomputed.meta.get("og:title")
-            if title is not None:
-                return re.sub(self._title_substitution_pattern, "", title)
+        def title(self) ->Optional[str]:
+            title = self.precomputed.title
+            if title:
+                title = self._title_substitution_pattern.sub('', title)
             return title
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.ld.xpath_search(self._author_selector))
+        def authors(self) ->List[str]:
+            return generic_author_parsing(
+                self.precomputed.doc,
+                author_selector=self._author_selector
+            )
 
         @attribute
-        def images(self) -> List[Image]:
+        def images(self) ->List[Image]:
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//h1[@class='tdb-title-text']"),
+                upper_boundary_selector=XPath("//main"),
             )
 
     class V1_1(V1):
