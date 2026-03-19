@@ -42,7 +42,6 @@ class IndependentOnlineParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            topic_string = strip_nodes_to_text(self._topics_selector(self.precomputed.doc), join_on=",")
             if topic_string is not None:
                 return generic_topic_parsing(topic_string, delimiter=",")
             return generic_topic_parsing(self.precomputed.meta.get("keywords", []))
