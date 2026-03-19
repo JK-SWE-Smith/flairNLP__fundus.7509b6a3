@@ -47,7 +47,6 @@ class WAZParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            authors = generic_author_parsing(self.precomputed.meta.get("author"))
             if topics := generic_topic_parsing(self.precomputed.meta.get("keywords")):
                 return [topic for topic in topics if topic not in authors]
             else:
