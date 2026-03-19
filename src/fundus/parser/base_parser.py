@@ -351,8 +351,6 @@ class _ParserCache:
                 if timeframe_date <= timestamp:
                     effective_timestamp = timeframe_date
                     break
-        if effective_timestamp not in self._instances:
-            self._instances[effective_timestamp] = self.factory(timestamp=effective_timestamp)
 
         return self._instances[effective_timestamp]
 
