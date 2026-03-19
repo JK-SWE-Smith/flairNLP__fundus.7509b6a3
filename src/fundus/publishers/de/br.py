@@ -31,7 +31,12 @@ class BRParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return title if isinstance(title := self.precomputed.ld.bf_search("headline"), str) else None
+            """TODO: Implement this function"""
+            title_selector = XPath("//div[starts-with(@class, 'ArticleHeader')]//h1")
+            if nodes := title_selector(self.precomputed.doc):
+                if (text := nodes[0].text) is not None:
+                    return text.strip()
+            return None
 
         @attribute
         def authors(self) -> List[str]:
