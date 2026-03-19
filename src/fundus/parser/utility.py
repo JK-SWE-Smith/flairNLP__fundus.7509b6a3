@@ -335,7 +335,6 @@ def transform_breaks_to_tag(
     def get_paragraphs() -> List[str]:
         raw_html = lxml.etree.tostring(element, method="html", encoding="unicode")
         if match := re.match(r"^<[^>]*?>\s*(?P<content>.*?)\s*<[^>]*?>\s*$", raw_html, re.S):
-            content = match.group("content")
             return list(filter(bool, (text.strip() for text in content.split("<br>"))))
         return []
 
@@ -346,20 +345,16 @@ def transform_breaks_to_tag(
         for child in element:
             element.remove(child)
         element.tail = None
-        element.text = None
 
     # split content on <br> tags
     if not (paragraphs := get_paragraphs()):
         return None
-
-    wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
 
     if replace:
         if (parent := element.getparent()) is None:
             raise NotImplementedError("Cannot replace elements without parent element")
 
         previous_attrs = element.attrib
-        previous_index = parent.index(element)
         parent.remove(element)
         for new_index, paragraph in enumerate(wrapped_paragraphs, previous_index):
             new_paragraph = lxml.html.fromstring(paragraph)
