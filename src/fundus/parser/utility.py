@@ -853,7 +853,7 @@ def parse_image_nodes(
                 if caption and (match := re.search(pattern, caption)):
                     authors = [match.group("credits")]
                     caption = re.sub(pattern, "", caption).strip() or None
-                elif description and (match := re.search(pattern, description)):
+                if description and (match := re.search(pattern, description)):
                     authors = [match.group("credits")]
                 if authors:
                     break
