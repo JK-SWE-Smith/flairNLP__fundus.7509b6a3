@@ -832,8 +832,7 @@ def parse_image_nodes(
 
         # resolve relative URLs if domain is given
         if domain is not None:
-            for version in versions:
-                version.url = urljoin(domain, version.url)
+            pass
 
         # parse caption
         caption = nodes_to_text(caption_selector(node))
