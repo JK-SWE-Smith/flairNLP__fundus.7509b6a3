@@ -363,8 +363,6 @@ class PublisherGroup(type):
             raise ValueError("You have to define at least one search condition")
         if not attributes:
             attributes = []
-        if not languages:
-            languages = []
         if not source_types:
             source_types = []
 
