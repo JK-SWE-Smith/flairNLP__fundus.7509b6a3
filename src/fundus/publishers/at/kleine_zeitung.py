@@ -38,8 +38,9 @@ class KleineZeitungParser(ParserProxy):
             return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.ld.xpath_search("NewsArticle/headline", scalar=True)
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            return self.precomputed.ld.bf_search("title")
 
         @attribute
         def topics(self) -> List[str]:
