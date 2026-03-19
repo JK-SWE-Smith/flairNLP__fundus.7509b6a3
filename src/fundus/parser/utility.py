@@ -286,28 +286,8 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
         The metadata as a dictionary
     """
     data = defaultdict(list)
-    for node in _meta_node_selector(root):
-        attributes = node.attrib
-        if len(attributes) == 1:
-            data[attributes.keys()[0]].append(attributes.values()[0])
-        elif key := (  # these keys are ordered by frequency
-            attributes.get("name")
-            or attributes.get("property")
-            or attributes.get("http-equiv")
-            or attributes.get("itemprop")
-        ):
-            if ns := attributes.get("class"):
-                key = f"{ns}:{key}"
-            if content := attributes.get("content"):
-                data[key].append(content)
 
     metadata: Dict[str, str] = {}
-    for name, listed_content in data.items():
-        if len(listed_content) == 1:
-            metadata[name] = listed_content[0]
-        else:
-            # for ease of typing we join multiple contents for the same key using ','
-            metadata[name] = ",".join(listed_content)
 
     return metadata
 
