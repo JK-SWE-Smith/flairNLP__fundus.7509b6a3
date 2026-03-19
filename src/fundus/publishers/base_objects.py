@@ -167,14 +167,9 @@ class Publisher:
         )
         self._disallows_training = disallows_training
 
-        # Temporary fix to compensate for a bug in the RobotsFileParser treating rule lines
-        # like /? as / disallowing the entire site. we could think about replacing the urllib
-        # implementation with https://github.com/seomoz/reppy
         if suppress_robots:
             self.robots.robots_file_parser.allow_all = True
 
-        # we define the dict here manually instead of using default dict so that we can control
-        # the order in which sources are proceeded.
         source_mapping: Dict[Type[URLSource], List[URLSource]] = defaultdict(list)
 
         for url_source in sources:
@@ -225,13 +220,10 @@ class Publisher:
     def supports(
         self, source_types: Optional[List[Type[URLSource]]] = None, languages: Optional[List[str]] = None
     ) -> bool:
-        # we iterate source by source instead of checking self.languages and self.source_types,
-        # because we need to know if there is a source supporting the given combination of
-        # <source_types> and <languages>
         filtered_sources = [
             source
             for source in more_itertools.flatten(self.source_mapping.values())
-            if (type(source) in source_types if source_types else True)
+            if (type(source) in source_types if source_types is not None else True)
             and (source.languages & set(languages) if languages else True)
         ]
 
