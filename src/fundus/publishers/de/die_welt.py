@@ -53,16 +53,9 @@ class DieWeltParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.meta.get("keywords"))
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=CSSSelector("figure:not(.c-inline-video) img"),
-                caption_selector=XPath("./ancestor::figure//span[@class='c-content-image__caption-alt']"),
-                author_selector=XPath("./ancestor::figure//span[@class='c-content-image__caption-source']"),
-                lower_boundary_selector=XPath("//section[@class='c-attached-content']"),
-                size_pattern=re.compile(r"-w(?P<width>[0-9]+)/"),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc, CSSSelector(".c-article-text img"))
 
     class V1_1(V1):
         _summary_selector = CSSSelector("div.c-article-page__intro")
