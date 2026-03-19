@@ -55,19 +55,12 @@ class PravdaParser(ParserProxy):
 
         @attribute
         def publishing_date(self) -> Optional[datetime]:
-            if pub_date := generic_date_parsing(self.precomputed.ld.xpath_search("//datePublished", scalar=True)):
-                return pub_date
-            elif nodes := self._date_selector(self.precomputed.doc):
-                pub_string = generic_nodes_to_text(nodes)[0]
-                return dateparser.parse(pub_string)
-            else:
-                return None
+            pass
 
         @attribute
         def topics(self) -> List[str]:
-            return generic_topic_parsing(
-                generic_nodes_to_text(self._topic_selector(self.precomputed.doc), normalize=True)
-            )
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self._topic_selector(self.precomputed.doc))
 
         @attribute
         def images(self) -> List[Image]:
