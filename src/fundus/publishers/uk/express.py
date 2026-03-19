@@ -42,8 +42,12 @@ class ExpressParser(ParserProxy):
             return generic_author_parsing(self.precomputed.meta.get("author"))
 
         @attribute
-        def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+        def title(self) ->Optional[str]:
+            """TODO: Implement this function"""
+            elements = self._summary_selector(self.precomputed.doc)
+            if elements:
+                return elements[0].text_content().strip()
+            return None
 
         @attribute
         def topics(self) -> List[str]:
