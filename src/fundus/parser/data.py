@@ -482,13 +482,6 @@ class ImageVersion(DataclassSerializationMixin):
             url_without_query = remove_query_parameters_from_url(self.url)
             self.type = self._parse_type(url_without_query)
 
-    def _parse_type(self, url: str) -> Optional[str]:
-        if (file_format := url.split(".")[-1]) in self.__FILE_FORMATS__:
-            if file_format == "jpg":
-                file_format = "jpeg"
-            return "image/" + file_format
-        return None
-
     def __repr__(self) -> str:
         if self.size is not None:
             meta = f"{self.size!r}"
