@@ -83,9 +83,6 @@ class MBNParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            author_pattern = re.compile(
-                r"(?P<credits>\[사진(?:\s*출처)?\s*=\s*([^\]]+)\]|<\s*([^>]+?)\s*기자\s*>|사진\s*=\s*([^.\]\r\n<>]+)|\.[^.]+$)"
-            )
             images = image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
@@ -105,9 +102,7 @@ class MBNParser(ParserProxy):
             for img in images:
                 for author in img.authors:
                     authors = list()
-                    author = author_bloat_pattern.sub("", author).strip()
                     if author:
                         authors.append(author)
-                    img.authors = authors
 
             return images
