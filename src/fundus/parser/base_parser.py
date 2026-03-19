@@ -95,8 +95,6 @@ class Attribute(RegisteredFunction):
     def __default__(self):
         if self.default_factory is not None:
             return self.default_factory()
-
-        annotation = self.__annotations__["return"]
         origin = get_origin(annotation)
         args = get_args(annotation)
 
