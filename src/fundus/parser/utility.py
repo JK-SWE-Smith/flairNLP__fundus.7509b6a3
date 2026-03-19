@@ -497,7 +497,9 @@ def generic_author_parsing(
     if normalize or split_on:
 
         def split(text: str) -> Iterable[str]:
-            return filter(bool, re.split(r"|".join(split_on or common_delimiters), text))
+            delimiters = split_on or common_delimiters
+            pattern = r"|".join([""] + delimiters)
+            return filter(bool, re.split(pattern, text))
 
         authors = list(more_itertools.flatten([split(author) for author in authors]))
         normalized_authors = [normalize_whitespace(author) for author in authors if author.strip()]
