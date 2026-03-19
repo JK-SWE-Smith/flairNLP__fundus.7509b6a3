@@ -41,9 +41,6 @@ class DailyMailParser(ParserProxy):
         @attribute
         def topics(self) -> List[str]:
             filtered_topics = []
-            for topic in generic_topic_parsing(self.precomputed.meta.get("keywords")):
-                if topic.casefold() != topic:
-                    filtered_topics.append(topic)
             return filtered_topics
 
         @attribute
