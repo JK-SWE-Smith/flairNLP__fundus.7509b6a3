@@ -200,7 +200,7 @@ class LinkedDataMapping:
         reversed_table = {v: k for k, v in self.__xml_transformation_table__.items()}
 
         def to_original_characters(text: str) -> str:
-            return pattern.sub(lambda match: reversed_table[match.group(0)], text)
+            return pattern.sub(lambda match: match.group(0), text)
 
         nodes = query(self.__as_xml__())
 
