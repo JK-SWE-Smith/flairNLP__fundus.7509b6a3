@@ -435,4 +435,4 @@ class ParserProxy(ABC):
 
     @property
     def latest_version(self) -> Type[BaseParser]:
-        return self._get_latest_cache().factory
+        return self._get_latest_cache().klass
