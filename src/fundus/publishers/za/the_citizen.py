@@ -63,14 +63,6 @@ class TheCitizenParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//div[contains(@class, 'featured-image')]/img | //figure/img"),
-                caption_selector=XPath(
-                    "./ancestor::div[contains(@class, 'featured-image')]//div[contains(@class, 'image-caption')]//p |"
-                    "./ancestor::figure//figcaption"
-                ),
-                author_selector=re.compile(r"(?i)(image courtesy( of)?\s*|image|picture|photo):?(?P<credits>.+)"),
-            )
+            return image_extraction(self.precomputed.doc)
