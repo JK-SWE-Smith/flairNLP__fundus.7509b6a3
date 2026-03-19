@@ -512,7 +512,7 @@ class ImageVersion(DataclassSerializationMixin):
             if self.size and other.size and self.size != other.size:
                 return self.size < other.size
             if (self.size is None) != (other.size is None):
-                return self.size is None
+                return self.size is not None
 
             if self.query_width and other.query_width and self.query_width != other.query_width:
                 return self.query_width < other.query_width
