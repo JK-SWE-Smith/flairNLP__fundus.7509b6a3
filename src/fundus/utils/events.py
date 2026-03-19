@@ -153,25 +153,6 @@ class EventDict:
         alias = f" ({self._aliases.inv[resolved]})" if resolved in self._aliases.values() else ""
         return f"{resolved:<6}{alias}"
 
-    def _alias(self, alias: str, key: Optional[int] = None):
-        """
-        Register an alias for a given thread identifier.
-
-        Should only be called while holding the internal lock.
-
-        Args:
-            alias: The alias to assign.
-            key: The thread identifier to associate with this alias.
-                If None, the current thread's identifier is used.
-        """
-        logger.debug(f"Register alias {alias} -> {(value := key or self._get_identifier())}")
-        self._aliases[alias] = value
-        if (ident := self._resolve(alias)) not in self._events:
-            # noinspection PyStatementEffect
-            # Since defaultdict doesn't provide a direct way to create defaults,
-            # we simulate it by accessing the key.
-            self._events[ident]
-
     def register_event(self, event: str, key: Union[int, str, None] = None):
         """
         Register a new event for the specified thread or alias.
@@ -188,18 +169,6 @@ class EventDict:
             if event not in self._events[(resolved := self._resolve(key))]:
                 self._events[resolved][event] = self._event_factory(event)
                 logger.debug(f"Registered event {event!r} for {self._pretty_resolve(key)}")
-
-    def set_event(self, event: str, key: Union[int, str, None] = None):
-        """
-        Set (trigger) an event for the specified thread.
-
-        Args:
-            event: The name of the event to set.
-            key: Thread ID, alias, or None (defaults to the current thread).
-        """
-        with self._lock:
-            self._events[self._resolve(key)][event].set()
-            logger.debug(f"Set event {event!r} for {self._pretty_resolve(key)}")
 
     def clear_event(self, event: str, key: Union[int, str, None] = None):
         """
@@ -257,20 +226,6 @@ class EventDict:
                 for ident in self._events:
                     self.clear_event(event, ident)
 
-    def is_event_set(self, event: str, key: Union[int, str, None] = None) -> bool:
-        """
-        Check if a specific event is set for a given thread.
-
-        Args:
-            event: The name of the event to check.
-            key: Thread ID, alias, or None (defaults to the current thread).
-
-        Returns:
-            bool: True if the event is set, False otherwise.
-        """
-        with self._lock:
-            return self._events[self._resolve(key)][event].is_set()
-
     @contextlib.contextmanager
     def context(self, alias: str, key: Optional[int] = None):
         """
@@ -288,18 +243,6 @@ class EventDict:
         finally:
             self._events.pop(self._resolve(alias))
             self.remove_alias(alias)
-
-    def alias(self, alias: str, key: Optional[int] = None):
-        """
-        Public wrapper to register an alias for a thread.
-
-        Args:
-            alias: The alias name to register.
-            key: Optional thread identifier to associate with the alias.
-                Defaults to the current thread if not provided.
-        """
-        with self._lock:
-            self._alias(alias, key)
 
     def get_alias(self, ident: int) -> str:
         """
