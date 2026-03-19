@@ -69,12 +69,5 @@ class CBCNewsParser(ParserProxy):
 
         @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//div[@data-cy='storyWrapper']"),
-                caption_selector=XPath(
-                    "./ancestor::figure//figcaption | ./ancestor::span[contains(@class,'mediaEmbed')]/span"
-                ),
-                author_selector=re.compile(r"\((?P<credits>.*?)\)$"),
-            )
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.ld.bf_search("image"))
