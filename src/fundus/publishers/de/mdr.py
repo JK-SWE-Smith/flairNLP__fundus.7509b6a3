@@ -41,10 +41,9 @@ class MDRParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            if self.precomputed.meta.get("news_keywords") is not None:
-                return generic_topic_parsing(self.precomputed.meta.get("news_keywords"))
-            else:
-                return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+            """TODO: Implement this function"""
+            topic_selector = CSSSelector(".article-tags a, .tags a, meta[name='keywords']")
+            return generic_topic_parsing(self.precomputed.doc, topic_selector)
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
