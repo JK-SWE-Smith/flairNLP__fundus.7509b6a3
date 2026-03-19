@@ -55,7 +55,6 @@ class NationalPostParser(ParserProxy):
         @attribute
         def topics(self) -> List[str]:
             preliminary_topics = self.precomputed.ld.bf_search("keywords")
-            filter_list = ["Curated", "News", "Newsroom daily", "story", "Canada", "World", "nationalpost.com"]
             topic_filter = regex_filter(
                 r"([0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}|NLP Entity Tokens|NLP Category|NP Comment|Category:)"
             )
