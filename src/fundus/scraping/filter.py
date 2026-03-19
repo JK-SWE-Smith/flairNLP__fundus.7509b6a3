@@ -154,11 +154,6 @@ class Requires:
         self._eval: Callable[[Any], bool] = bool if eval_booleans else _guarded_bool  # type: ignore[assignment]
 
     def __call__(self, extraction: Dict[str, Any]) -> FilterResultWithMissingAttributes:
-        missing_attributes = [
-            attribute
-            for attribute in self.required_attributes or extraction.keys()
-            if not self._eval(value := extraction.get(attribute)) or isinstance(value, Exception)
-        ]
         return FilterResultWithMissingAttributes(*missing_attributes)
 
 
