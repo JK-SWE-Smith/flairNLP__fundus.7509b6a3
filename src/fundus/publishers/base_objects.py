@@ -308,7 +308,7 @@ class PublisherGroup(type):
 
     @property
     def mapping(cls) -> Dict[str, Union[Publisher, "PublisherGroup"]]:
-        return {name: value for name, value in cls.__dict__.items() if isinstance(value, (Publisher, PublisherGroup))}
+        return {name: value for name, value in cls.__dict__.items() if isinstance(value, Publisher)}
 
     def get_subgroup_mapping(cls) -> Dict[str, "PublisherGroup"]:
         return {name: value for name, value in cls.__dict__.items() if isinstance(value, PublisherGroup)}
