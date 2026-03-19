@@ -71,21 +71,16 @@ class FreiePresseParser(ParserProxy):
             )
 
     class V1_1(V1):
-        _paragraph_selector = CSSSelector("#artikel-content p:not(.bold)")
+        _paragraph_selector = CSSSelector('#artikel-content p:not(.bold)')
 
         @attribute
         def images(self) -> List[Image]:
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//div[contains(@class, 'detail-img')]//img"),
-                lower_boundary_selector=CSSSelector("a.article__copyright"),
-                caption_selector=XPath(
-                    "./ancestor::div[contains(@class, 'detail-img')]"
-                    "//div[contains(@class, 'detail-img__description')]"
-                    "/div"
-                    "/text()"
-                ),
+                image_selector=CSSSelector("div.wrapImg picture img, img.media-image"),
+                lower_boundary_selector=CSSSelector("div.section-topic"),
+                caption_selector=CSSSelector("li.img.gallery-item span.img-info"),
                 author_selector=re.compile(r"(?i)bild:(?P<credits>.*)"),
                 relative_urls=True,
             )
