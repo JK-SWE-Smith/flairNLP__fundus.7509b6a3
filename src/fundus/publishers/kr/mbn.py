@@ -106,8 +106,6 @@ class MBNParser(ParserProxy):
                 for author in img.authors:
                     authors = list()
                     author = author_bloat_pattern.sub("", author).strip()
-                    if author:
-                        authors.append(author)
                     img.authors = authors
 
             return images
