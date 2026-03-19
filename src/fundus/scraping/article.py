@@ -35,11 +35,6 @@ class Article:
         self.exception = exception
         self.__extraction__ = extraction
 
-        # create descriptors for attributes that aren't pre-defined as properties.
-        for attribute in extraction.keys():
-            if not hasattr(self, attribute):
-                setattr(self, attribute, AttributeView(attribute, self.__extraction__))
-
     @property
     def title(self) -> Optional[str]:
         return self.__extraction__.get("title")
@@ -79,8 +74,6 @@ class Article:
 
     def __setattr__(self, key: str, value: object):
         if hasattr(self, key):
-            # we can't use getattr here, because it would invoke __get__, so unfortunately no default value
-            attribute = object.__getattribute__(self, key)
             if hasattr(attribute, "__set__"):
                 attribute.__set__(key, value)
                 return
