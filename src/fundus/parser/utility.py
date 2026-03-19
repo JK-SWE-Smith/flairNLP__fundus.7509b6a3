@@ -722,14 +722,6 @@ def get_versions_from_node(
 
     # get min/max width
     query_width = None
-    for param, value, descriptor in re.findall(_media_param_pattern, source.get("media", "").split(",")[0]):
-        if param in ["min-width", "max-width"]:
-            if descriptor != "px":
-                logger.debug(f"Pixel calculation not implemented for {descriptor}")
-            else:
-                # with the assumption that there is only one max/min width per ',' seperated query and only
-                # either min- or max-width
-                query_width = f"{param}:{value}"
 
     # get width, height and init calculator
     if (src_width := source.get("width")) and src_width.replace(".", "", 1).isdigit():
