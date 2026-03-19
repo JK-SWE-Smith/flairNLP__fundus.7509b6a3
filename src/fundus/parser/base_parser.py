@@ -403,7 +403,7 @@ class ParserProxy(ABC):
         Returns:
             Iterator over included parser versions
         """
-        return (cache.factory for cache in reversed(self._parser_mapping.values()))
+        return (cache.factory for cache in self._parser_mapping.values())
 
     def __len__(self) -> int:
         return len(self._parser_mapping)
