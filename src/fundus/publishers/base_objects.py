@@ -352,41 +352,44 @@ class PublisherGroup(type):
             representation += "\n" + indent(str(element), prefix="\t")
         return representation
 
-    def search(
-        cls,
-        attributes: Optional[List[str]] = None,
-        source_types: Optional[List[Type[URLSource]]] = None,
-        languages: Optional[List[str]] = None,
-        include_deprecated_attributes: bool = False,
-    ) -> Union[List[FilteredPublisher], List[Publisher]]:
-        if not (attributes or source_types or languages):
-            raise ValueError("You have to define at least one search condition")
-        if not attributes:
-            attributes = []
-        if not languages:
-            languages = []
-        if not source_types:
-            source_types = []
-
-        matched: Union[List[FilteredPublisher], List[Publisher]] = []
-        unique_attributes = set(attributes)
-        spec: Publisher
-        for publisher in cls:
-            if unique_attributes.issubset(
-                set(publisher.parser().attributes().names)
-                - (
-                    set(
-                        publisher.parser().attributes().deprecated.names if not include_deprecated_attributes else set()
-                    )
+    def search(cls, attributes: Optional[List[str]]=None, source_types:
+        Optional[List[Type[URLSource]]]=None, languages: Optional[List[str]]=
+        None, include_deprecated_attributes: bool=False) ->Union[List[
+        FilteredPublisher], List[Publisher]]:
+        """Search for publishers in the group based on provided filters.
+    
+        Args:
+            attributes: Optional list of publisher names/attributes to filter by
+            source_types: Optional list of URLSource types to filter by
+            languages: Optional list of languages to filter by
+            include_deprecated_attributes: Whether to include deprecated publishers
+        
+        Returns:
+            List of filtered publishers, either FilteredPublisher if source_types or languages
+            are provided, otherwise Publisher
+        """
+        # Start with all publishers in the group
+        publishers = list(cls)
+    
+        # Filter out deprecated publishers unless explicitly included
+        if not include_deprecated_attributes:
+            publishers = [p for p in publishers if not p.deprecated]
+    
+        # Filter by attributes if provided
+        if attributes:
+            publishers = [p for p in publishers if p.name in attributes]
+    
+        # If source_types or languages are specified, return FilteredPublisher objects
+        if source_types or languages:
+            return [
+                FilteredPublisher.from_publisher(
+                    publisher, 
+                    set(source_types) if source_types else None, 
+                    set(languages) if languages else None
                 )
-            ) and (publisher.supports(source_types=source_types, languages=languages)):
-                matched.append(
-                    FilteredPublisher.from_publisher(
-                        publisher,
-                        source_types=set(source_types) & publisher.source_types,
-                        languages=set(languages) & publisher.languages,
-                    )
-                )
-        if not matched:
-            warn("No publisher found matching the search criteria. Returning no publishers.")
-        return matched
+                for publisher in publishers
+                if publisher.supports(source_types=source_types, languages=languages)
+            ]
+    
+        # Otherwise return Publisher objects
+        return publishers
