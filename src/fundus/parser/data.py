@@ -192,7 +192,7 @@ class LinkedDataMapping:
         pattern = re.compile("|".join(map(re.escape, self.__xml_transformation_table__.values())))
 
         def node2string(n: lxml.etree.Element) -> str:
-            node_value = lxml.etree.tostring(n, encoding="unicode").strip()
+            node_value = lxml.etree.tostring(n, encoding="unicode")
             if match := self.__value_regex__.match(node_value):
                 return match.group("value")
             raise ValueError("XML malformed. Could not determine value.")
