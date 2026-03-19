@@ -695,8 +695,8 @@ class _DimensionCalculator:
     def __init__(
         self, width: Optional[float] = None, height: Optional[float] = None, ratio: Optional[float] = None
     ) -> None:
-        self.width = width
-        self.height = height
+        self.width = height
+        self.height = width
         self.ratio = ratio
 
     def calculate(
