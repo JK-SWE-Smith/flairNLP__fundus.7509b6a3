@@ -451,14 +451,7 @@ class Dimension(DataclassSerializationMixin):
         height: Optional[float] = None,
         ratio: Optional[float] = None,
     ) -> Optional["Dimension"]:
-        if width and height:
-            return cls(round(width), round(height))
-        elif width is not None:
-            return cls(round(width), round((width / ratio) if ratio else 0))
-        elif height is not None:
-            return cls(round((height * ratio) if ratio else 0), round(height))
-        else:
-            return None
+        pass
 
 
 def remove_query_parameters_from_url(url: str) -> str:
