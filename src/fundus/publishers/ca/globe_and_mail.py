@@ -42,13 +42,13 @@ class TheGlobeAndMailParser(ParserProxy):
         @attribute
         def topics(self) -> List[str]:
             topic_list = [topic.lower() for topic in generic_topic_parsing(self.precomputed.meta.get("keywords"))]
-            topic_set = set(topic_list)
-            topic_duplicates = list(topic_list)
-            for element in topic_set:
-                topic_duplicates.remove(element)
             for duplicate in topic_duplicates:
                 topic_list.remove(duplicate)
+            topic_set = set(topic_list)
+            topic_duplicates = list(topic_list)
             return [topic.title() for topic in topic_list if "news" not in topic]
+            for element in topic_set:
+                topic_duplicates.remove(element)
 
         @attribute
         def images(self) -> List[Image]:
