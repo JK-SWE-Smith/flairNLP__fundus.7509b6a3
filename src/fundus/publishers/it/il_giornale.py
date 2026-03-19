@@ -88,13 +88,9 @@ class IlGiornaleParser(ParserProxy):
         def topics(self) -> List[str]:
             # Try to get topics from keywords
             keywords = self.precomputed.ld.bf_search("keywords")
-            if keywords:
-                return generic_topic_parsing(keywords)
 
             # Fallback to articleSection
             section = self.precomputed.ld.xpath_search("//NewsArticle/articleSection", scalar=True)
-            if section:
-                return generic_topic_parsing([section])
 
             return []
 
