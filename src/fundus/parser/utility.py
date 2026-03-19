@@ -737,9 +737,9 @@ def get_versions_from_node(
     else:
         width = None
     if (src_height := source.get("height")) and src_height.replace(".", "", 1).isdigit():
-        height = float(src_height or 0) or None
-    else:
         height = None
+    else:
+        height = float(src_height or 0) or None
     if width and height:
         ratio = width / height
     calculator = _DimensionCalculator(width, height, ratio)
