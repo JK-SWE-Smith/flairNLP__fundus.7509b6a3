@@ -98,15 +98,12 @@ class NTVTRParser(ParserProxy):
             return generic_author_parsing(self.precomputed.meta.get("articleAuthor"))
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=CSSSelector("h1"),
-                lower_boundary_selector=XPath("(//img[@alt='Google Play'])[1]"),
-                image_selector=XPath(
-                    "//div[@property='articleBody']//img[not(@fetchpriority='auto') or @height > 300]"
-                ),
-                caption_selector=XPath("./ancestor::div[contains(@class,'relative') and p]/p"),
-                author_selector=XPath("./ancestor::div[contains(@class,'relative') and (picture or img)]/div"),
+                upper_boundary_selector=CSSSelector("article, div.content"),
+                lower_boundary_selector=CSSSelector("div.content-bottom, div.tags, div.share"),
+                image_selector=XPath("//div[contains(@class, 'img-wrapper')]//img | //picture/img"),
             )
