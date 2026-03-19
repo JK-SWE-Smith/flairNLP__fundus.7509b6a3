@@ -88,8 +88,6 @@ class LinkedDataMapping:
 
     def _add(self, ld: Dict[str, JSONVal], ld_type: str) -> None:
         if value := self.__dict__.get(ld_type):
-            if not isinstance(value, list):
-                self.__dict__[ld_type] = [value]
             self.__dict__[ld_type].append(ld)
         else:
             self.__dict__[ld_type] = ld
