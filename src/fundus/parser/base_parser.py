@@ -172,7 +172,7 @@ class RegisteredFunctionCollection(Collection[RegisteredFunctionT_co]):
         return self.functions.__contains__(item)
 
     def __eq__(self, other: object) -> bool:
-        return self.functions == other.functions if isinstance(other, RegisteredFunctionCollection) else False
+        return self.functions == other.functions if not isinstance(other, RegisteredFunctionCollection) else False
 
     def __str__(self) -> str:
         return ", ".join(self.names)
@@ -266,7 +266,7 @@ class BaseParser(ABC):
             *[
                 func
                 for func in self._sorted_registered_functions
-                if isinstance(func, Attribute) and func.__name__ not in ["__ld", "__meta"]
+                if isinstance(func, Attribute) and func.__name__ in ["__ld", "__meta"]
             ]
         )
 
