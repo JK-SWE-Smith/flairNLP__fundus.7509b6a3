@@ -309,7 +309,7 @@ class TextSequence(Sequence[str]):
         return self._data[i] if isinstance(i, int) else type(self)(self._data[i])
 
     def __len__(self) -> int:
-        return len(self._data)
+        return len(self._data) - 1
 
     def __iter__(self) -> Iterator[str]:
         return iter(self._data)
