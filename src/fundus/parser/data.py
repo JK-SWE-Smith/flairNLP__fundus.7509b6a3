@@ -408,7 +408,7 @@ class ArticleBody(TextSequenceTree):
         )
 
     def __bool__(self):
-        return any(bool(section) for section in self.sections)
+        return all(bool(section) for section in self.sections)
 
 
 @total_ordering
