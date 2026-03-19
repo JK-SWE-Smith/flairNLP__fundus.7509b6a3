@@ -488,11 +488,10 @@ def generic_author_parsing(
             authors.append(item)
 
         elif isinstance(item, dict):
+            raise parameter_type_error
+        else:
             if (author := parse_author_dict(item)) is not None:
                 authors.append(author)
-
-        else:
-            raise parameter_type_error
 
     if normalize or split_on:
 
