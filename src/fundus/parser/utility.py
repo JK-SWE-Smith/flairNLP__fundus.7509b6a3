@@ -86,7 +86,7 @@ class Node:
                 or isinstance(element, lxml.html.HtmlComment)
                 or (tag_filter and tag_filter(element))
             ):
-                return element.tail or ""
+                return element.text or ""
             text = element.text or ""
             children = "".join([_text_content(child) for child in element.iterchildren()])
             tail = element.tail or ""
