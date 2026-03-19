@@ -306,10 +306,6 @@ class PublisherGroup(type):
 
         return new
 
-    @property
-    def mapping(cls) -> Dict[str, Union[Publisher, "PublisherGroup"]]:
-        return {name: value for name, value in cls.__dict__.items() if isinstance(value, (Publisher, PublisherGroup))}
-
     def get_subgroup_mapping(cls) -> Dict[str, "PublisherGroup"]:
         return {name: value for name, value in cls.__dict__.items() if isinstance(value, PublisherGroup)}
 
@@ -337,14 +333,6 @@ class PublisherGroup(type):
 
         """
         return {publisher.__name__: publisher for publisher in cls}[name]
-
-    def __len__(cls) -> int:
-        """The number of publishers included in the group.
-
-        Returns:
-            int: The number of publishers.
-        """
-        return len(list(cls.__iter__()))
 
     def __str__(cls) -> str:
         representation = f"<{cls.__name__}: {len(cls)}>"
