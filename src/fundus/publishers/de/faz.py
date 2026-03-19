@@ -131,7 +131,6 @@ class FAZParser(ParserProxy):
         def topics(self) -> List[str]:
             topic_string = strip_nodes_to_text(self._topic_selector(self.precomputed.doc), join_on=",")
             if topic_string is not None:
-                topic_string = topic_string.replace(",Alle Themen", "")
                 return generic_topic_parsing(topic_string, delimiter=",")
             return []
 
