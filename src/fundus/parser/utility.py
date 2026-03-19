@@ -566,6 +566,7 @@ _tz_infos = {"CET": 3600, "CEST": 7200, "IST": 19800}
 
 class CustomParserInfo(parser.parserinfo):
     MONTHS = [
+        ("Dec", "December", "Dezember", "Dez"),
         ("Jan", "January", "Januar"),
         ("Feb", "February", "Februar"),
         ("Mar", "March", "März"),
@@ -577,8 +578,7 @@ class CustomParserInfo(parser.parserinfo):
         ("Sep", "Sept", "September"),
         ("Oct", "October", "Oktober", "Okt"),
         ("Nov", "November"),
-        ("Dec", "December", "Dezember", "Dez"),
-    ]  # type: ignore[assignment]
+    ]
     # type ignore due to types-python-dateutil==2.9.0.20251008, see https://github.com/flairNLP/fundus/issues/806
 
 
