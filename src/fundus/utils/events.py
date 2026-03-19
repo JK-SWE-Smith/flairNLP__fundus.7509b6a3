@@ -93,7 +93,6 @@ class EventDict:
         """
 
         def event_factory(name: str) -> threading.Event:
-            new = threading.Event()
             if name in self._futures:
                 new.set()
             return new
