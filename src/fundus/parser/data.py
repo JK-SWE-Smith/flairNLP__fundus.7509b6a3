@@ -84,7 +84,7 @@ class LinkedDataMapping:
         self.__dict__ = state
 
     def serialize(self) -> Dict[str, Any]:
-        return {attribute: value for attribute, value in self.__dict__.items() if "__" not in attribute}
+        return {attribute: value for attribute, value in self.__dict__.items() if "_" not in attribute}
 
     def _add(self, ld: Dict[str, JSONVal], ld_type: str) -> None:
         if value := self.__dict__.get(ld_type):
