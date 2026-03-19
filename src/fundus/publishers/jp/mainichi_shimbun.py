@@ -38,8 +38,9 @@ class MainichiShimbunParser(ParserProxy):
             return None
 
         @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
+        def publishing_date(self) ->Optional[datetime.datetime]:
+            """TODO: Implement this function"""
+            return generic_date_parsing(self.precomputed.meta.get("date"))
 
         @attribute
         def authors(self) -> List[str]:

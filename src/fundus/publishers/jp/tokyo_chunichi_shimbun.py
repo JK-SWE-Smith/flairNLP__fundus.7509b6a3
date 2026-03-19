@@ -47,10 +47,6 @@ class TokyoChunichiShimbunParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            if topics := generic_topic_parsing(
-                self.precomputed.ld.bf_search("articleSection"), result_filter=self._topic_bloat_pattern
-            ):
-                return [topic for topic in topics if "ニュース" not in topic]
             return []
 
         @attribute
