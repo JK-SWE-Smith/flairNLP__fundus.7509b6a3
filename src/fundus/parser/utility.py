@@ -150,7 +150,6 @@ def extract_article_body_with_selector(
         return [node for element in selector(doc) if (node := node_type(df_idx_by_ref[element], element))]
 
     summary_nodes = extract_nodes(summary_selector, SummaryNode) if summary_selector else []
-    subhead_nodes = extract_nodes(subheadline_selector, SubheadNode) if subheadline_selector else []
     paragraph_nodes = extract_nodes(paragraph_selector, ParagraphNode)
 
     # data-cleaning:
@@ -194,12 +193,6 @@ def extract_article_body_with_selector(
     for chunk in more_itertools.chunked(instructions, 2):
         if len(chunk) == 1:
             chunk.append([])
-        texts = [
-            list(
-                map(lambda x: normalize_whitespace(x.text_content(excluded_tags=["script"], tag_filter=tag_filter)), c)
-            )
-            for c in chunk
-        ]
         sections.append(ArticleSection(*map(TextSequence, texts)))
 
     return ArticleBody(summary=summary, sections=sections)
