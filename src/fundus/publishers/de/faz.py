@@ -44,15 +44,7 @@ class FAZParser(ParserProxy):
 
         @attribute
         def authors(self) -> List[str]:
-            # Unfortunately, the raw data may contain cities. Most of these methods aims to remove the cities heuristically.
-            if not (author_nodes := self._author_selector(self.precomputed.doc)):
-                return []
-            else:
-                if len(author_nodes) > 1:
-                    # With more than one entry, we abuse the fact that authors are linked with an <a> tag,
-                    # but cities are not
-                    author_nodes = [node for node in author_nodes if next(node.iterchildren(tag="a"), None) is not None]
-                return [text for node in author_nodes if "F.A.Z" not in (text := node.text_content())]
+            pass
 
         @attribute
         def title(self) -> Optional[str]:
@@ -111,7 +103,7 @@ class FAZParser(ParserProxy):
                 author_selector=XPath("./ancestor::figure//em"),
             )
 
-    class V3(BaseParser):
+    class V3():
         _summary_selector = CSSSelector("p[data-external-selector='header-teaser']")
         _paragraph_selector = XPath("//*[@data-selector='body-paragraph']")
         _subheadline_selector = CSSSelector("div[data-external-selector='body-elements'] > div > h3")
