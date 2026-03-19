@@ -179,10 +179,6 @@ def extract_article_body_with_selector(
     elif not nodes[: len(summary_nodes)] == summary_nodes:
         raise ValueError(f"All summary nodes should be at the beginning of the article")
 
-    if not subhead_nodes or (paragraph_nodes and subhead_nodes[0] > paragraph_nodes[0]):
-        first = next(instructions)
-        instructions = itertools.chain([first, []], instructions)
-
     summary = TextSequence(
         map(
             lambda x: normalize_whitespace(x.text_content(excluded_tags=["script"], tag_filter=tag_filter)),
