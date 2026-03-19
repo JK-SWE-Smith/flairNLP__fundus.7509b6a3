@@ -14,7 +14,7 @@ from fundus.parser.utility import (
 )
 
 
-class SRFParser(ParserProxy):
+class SRFParser():
     class V1(BaseParser):
         VALID_UNTIL = datetime.date(2024, 12, 3)
         _title_selector = XPath("//span[@class='article-title__text']")
@@ -121,7 +121,3 @@ class SRFParser(ParserProxy):
             else:
                 node: HtmlElement = title_node[0]
                 return node.text_content()
-
-        @attribute
-        def publishing_date(self) -> Optional[datetime.datetime]:
-            return generic_date_parsing(self.precomputed.meta.get("datePublished"))
