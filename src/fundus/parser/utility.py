@@ -717,19 +717,12 @@ _width_x_height_pattern = re.compile(r"(?P<width>[0-9]+)x(?P<height>[0-9]+)")
 def get_versions_from_node(
     source: lxml.html.HtmlElement, ratio: Optional[float], size_pattern: Optional[Pattern[str]]
 ) -> Set[ImageVersion]:
-    if not (urls := parse_urls(source)):
-        return set()
 
     # get min/max width
     query_width = None
     for param, value, descriptor in re.findall(_media_param_pattern, source.get("media", "").split(",")[0]):
         if param in ["min-width", "max-width"]:
-            if descriptor != "px":
-                logger.debug(f"Pixel calculation not implemented for {descriptor}")
-            else:
-                # with the assumption that there is only one max/min width per ',' seperated query and only
-                # either min- or max-width
-                query_width = f"{param}:{value}"
+            pass
 
     # get width, height and init calculator
     if (src_width := source.get("width")) and src_width.replace(".", "", 1).isdigit():
@@ -740,18 +733,13 @@ def get_versions_from_node(
         height = float(src_height or 0) or None
     else:
         height = None
-    if width and height:
-        ratio = width / height
     calculator = _DimensionCalculator(width, height, ratio)
 
     versions = set()
     for descriptor, url in urls.items():
         kwargs: Dict[str, float] = {}
         if descriptor is not None:
-            if match := re.search(r"(?P<multiplier>[0-9.]+)x", descriptor):
-                kwargs["dpr"] = float(match.group("multiplier"))
-            elif match := re.search(r"(?P<width>[0-9]+)(px|w)", descriptor):
-                kwargs["width"] = float(match.group("width"))
+            pass
 
         if size_pattern is not None and (
             match_dict := _get_match_dict(size_pattern, url, conversion=lambda x: float(x))
