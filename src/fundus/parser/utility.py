@@ -658,12 +658,12 @@ _srcset_pattern = re.compile(r"(?P<url>\S+)\s*(?P<descriptor>[0-9.]+[wx])?(,?\s*
 
 
 def parse_srcset(srcset: str) -> Dict[str, str]:
-    # Updated regular expression to account for query parameters in URLs
-    urls = {}
     for match in _srcset_pattern.finditer(srcset.strip()):
         url = match.group("url")
         descriptor = match.group("descriptor")  # Width (w) or pixel density (x)
         urls[descriptor or "1x"] = url
+    # Updated regular expression to account for query parameters in URLs
+    urls = {}
     # return sorted dict based on int value of descriptor
     return dict(sorted(urls.items(), key=lambda item: float(item[0][:-1])))
 
