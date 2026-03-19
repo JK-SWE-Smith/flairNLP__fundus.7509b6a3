@@ -444,67 +444,6 @@ class CrawlerBase(ABC):
 
 
 class Crawler(CrawlerBase):
-    def __init__(
-        self,
-        *publishers: PublisherType,
-        restrict_sources_to: Optional[List[Type[URLSource]]] = None,
-        ignore_deprecated: bool = False,
-        delay: Optional[Union[float, Delay]] = 1.0,
-        threading: bool = True,
-        ignore_robots: bool = False,
-        ignore_crawl_delay: bool = False,
-    ):
-        """Fundus base class for crawling articles from the web.
-
-        Examples:
-            >>> from fundus import PublisherCollection, Crawler
-            >>> crawler = Crawler(*PublisherCollection)
-            >>> # Crawler(PublisherCollection.us) to crawl only american news
-            >>> for article in crawler.crawl():
-            >>>     print(article)
-
-        Args:
-            *publishers (Union[Publisher, PublisherGroup]): The publishers to crawl.
-            restrict_sources_to (Optional[List[Type[URLSource]]]): Lets you restrict sources defined in the publisher
-                specs. If set, only articles from given source types will be yielded.
-            ignore_deprecated (bool): If set to True, Publishers marked as deprecated will be skipped.
-                Defaults to False.
-            delay (Optional[Union[float, Delay]]): Set a delay time in seconds to be used between article
-                downloads. You can set a delay directly using float or any callable satisfying the Delay
-                protocol. If set to None, no delay will be used between batches. See Delay for more
-                information. Defaults to None.
-            threading (bool): If True, the crawler will use a dedicated thread per publisher, if set to False,
-                the crawler will use a single thread for all publishers and load articles successively. This will
-                greatly influence performance, and it is highly recommended to use a threaded crawler.
-                Defaults to True.
-            ignore_robots (bool): Determines whether to bypass the consideration of the robots.txt file when
-                filtering URLs from publishers. If set to True, the URLs will not be filtered based on the
-                robots.txt file. Defaults to False.
-            ignore_crawl_delay (bool): Determines whether to ignore a crawl delay given by a publisher.
-                If set to False, this will overwrite <delay>. If ignore_robots is set to True, the crawl delay
-                will also be ignored.
-        """
-
-        def filter_publishers(publisher: Publisher) -> bool:
-            if publisher.deprecated and ignore_deprecated:
-                logger.warning(f"Skipping deprecated publisher: {publisher.name}")
-                return False
-            return True
-
-        fitting_publishers = list(filter(filter_publishers, more_itertools.collapse(publishers)))
-        if not fitting_publishers:
-            raise ValueError(
-                f"All given publishers are deprecated. Either set <ignore_deprecated> to `False` or "
-                f"include at least one publisher that isn't deprecated."
-            )
-
-        super().__init__(*fitting_publishers)
-
-        self.restrict_sources_to = restrict_sources_to
-        self.delay = delay
-        self.threading = threading
-        self.ignore_robots = ignore_robots
-        self.ignore_crawl_delay = ignore_crawl_delay
 
     def _fetch_articles(
         self,
