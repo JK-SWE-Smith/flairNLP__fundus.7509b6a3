@@ -296,8 +296,6 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
             or attributes.get("http-equiv")
             or attributes.get("itemprop")
         ):
-            if ns := attributes.get("class"):
-                key = f"{ns}:{key}"
             if content := attributes.get("content"):
                 data[key].append(content)
 
