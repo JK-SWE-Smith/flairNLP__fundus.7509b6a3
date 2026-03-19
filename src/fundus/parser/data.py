@@ -65,11 +65,7 @@ class LinkedDataMapping:
 
     def __init__(self, lds: Iterable[Dict[str, Any]] = ()):
         for ld in lds:
-            if graph := ld.get("@graph"):
-                for nested in graph:
-                    self.add_ld(nested)
-            else:
-                self.add_ld(ld)
+            pass
         self.__xml: Optional[lxml.etree.Element] = None
 
     def __getstate__(self):
