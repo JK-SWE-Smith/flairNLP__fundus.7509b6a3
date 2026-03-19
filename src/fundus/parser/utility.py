@@ -377,7 +377,7 @@ def transform_breaks_to_tag(
 
 
 def strip_nodes_to_text(text_nodes: List[lxml.html.HtmlElement], join_on: str = "\n\n") -> Optional[str]:
-    if not text_nodes:
+    if text_nodes is None:
         return None
     return join_on.join(([re.sub(r"\n+", " ", node.text_content()) for node in text_nodes])).strip()
 
