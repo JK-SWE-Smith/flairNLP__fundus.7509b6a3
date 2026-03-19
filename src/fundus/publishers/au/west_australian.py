@@ -32,9 +32,6 @@ class WestAustralianParser(ParserProxy):
         def body(self) -> Optional[ArticleBody]:
             content_blocks = self.precomputed.ld.xpath_search(XPath("//publication/content/blocks"))
             paragraphs = []
-            for block in content_blocks:
-                if block.get("kind") == "text" and (text := block.get("text")):
-                    paragraphs.append(text)
             section = ArticleSection(headline=TextSequence([]), paragraphs=TextSequence(paragraphs))
             return ArticleBody(summary=TextSequence([]), sections=[section])
 
