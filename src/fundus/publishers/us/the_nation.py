@@ -26,61 +26,50 @@ from fundus.parser.utility import (
 class TheNationParser(ParserProxy):
     class V1(BaseParser):
         VALID_UNTIL = date(2023, 7, 22)
+        _summary_selector: XPath = CSSSelector('.article-header-content > h2')
+        _paragraph_selector: XPath = CSSSelector('.article-body-inner > p')
+        _aside_selector = CSSSelector('aside')
+        _html_fix_pattern = re.compile(
+            'name="sft_double_opt_sail"\\s*value="yes"\\s/>\\s*</form>')
 
-        # There is a known issue preventing lxml from extracting text content within
-        # the specified summary node.
-        # This is due to invalid XML provided by The Nation.
-        # Currently(lxml 4.9.3), lxml does not accept p tags within any heading (h*) tag.
-        # The "correct" selector would be ".article-header-content > h2 > p"
-        _summary_selector: XPath = CSSSelector(".article-header-content > h2")
-        _paragraph_selector: XPath = CSSSelector(".article-body-inner > p")
-        _aside_selector = CSSSelector("aside")
-
-        _html_fix_pattern = re.compile(r'name="sft_double_opt_sail"\s*value="yes"\s/>\s*</form>')
-
-        # there is a known issue with broken HTML regarding this publisher.
-        # div.cta subtree is malformed, there is a missing closing div tag before the </form> tag, which
-        # prevents lxml from properly parsing the text. I don't know if this is also a problem within V1,
-        # but better safe than sorry, so I added it to V1 base class
         @function(priority=1)
         def _fix_malformed_html(self) -> None:
-            if self.precomputed.doc.xpath("//div[contains(@id, 'cta-block')]"):
-                fixed_html = re.sub(
-                    self._html_fix_pattern,
-                    'name="sft_double_opt_sail"value="yes"/></div></form>',
-                    self.precomputed.html,
-                )
-                self.precomputed.doc = lxml.html.document_fromstring(fixed_html)
+            """Fix malformed HTML by removing the double opt-in form."""
+            html_str = lxml.html.tostring(self.precomputed.doc, encoding='unicode')
+            fixed_html = self._html_fix_pattern.sub('', html_str)
+            self.precomputed.doc = lxml.html.fromstring(fixed_html)
 
-        # We remove aside tags here because the provided HTML does not enclose <p> tags
-        # within .article-header-content. As a result, <aside> tags following <p> tags get attached
-        # to the paragraph. This is valid HTML5 behaviour.
-        # see https://stackoverflow.com/questions/8460993/p-end-tag-p-is-not-needed-in-html
         @function(priority=3)
         def _remove_aside(self) -> None:
+            """Remove aside elements from the document."""
             for aside in self._aside_selector(self.precomputed.doc):
-                if (parent := aside.getparent()) is not None:
-                    parent.remove(aside)
+                aside.getparent().remove(aside)
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
             return extract_article_body_with_selector(
-                self.precomputed.doc,
-                summary_selector=self._summary_selector,
-                paragraph_selector=self._paragraph_selector,
+                self.precomputed.doc, self._summary_selector, self._paragraph_selector
             )
 
         @attribute
         def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.meta.get("sailthru.author"))
+            return generic_author_parsing(self.precomputed.doc)
 
         @attribute
         def publishing_date(self) -> Optional[datetime]:
-            return generic_date_parsing(self.precomputed.ld.bf_search("datePublished"))
+            return generic_date_parsing(self.precomputed.doc)
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.meta.get("og:title")
+            # Try h1 with title class first
+            title_elem = self.precomputed.doc.xpath("//h1[contains(@class, 'title')]")
+            if title_elem:
+                return title_elem[0].text_content().strip()
+            # Fallback to title tag
+            title_elem = self.precomputed.doc.xpath("//title")
+            if title_elem:
+                return title_elem[0].text_content().strip()
+            return None
 
         @attribute
         def topics(self) -> List[str]:
@@ -92,11 +81,7 @@ class TheNationParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=XPath("//h1[contains(@class,'title')]"),
-                image_selector=CSSSelector(".image img"),
-                caption_selector=XPath("(./ancestor::aside[contains(@class, 'image')])[1]//p[@class='caption']/text()"),
-                author_selector=XPath(
-                    "(./ancestor::aside[contains(@class, 'image')])[1]//p[@class='caption']/span[@class='credits']"
-                ),
+                caption_selector=XPath("./ancestor::figure//figcaption/text()|./ancestor::figure//figcaption/p"),
             )
 
     class V2(V1):
