@@ -348,7 +348,7 @@ class PublisherGroup(type):
 
     def __str__(cls) -> str:
         representation = f"<{cls.__name__}: {len(cls)}>"
-        for name, element in cls.mapping.items():
+        for name, element in cls.mapping:
             representation += "\n" + indent(str(element), prefix="\t")
         return representation
 
