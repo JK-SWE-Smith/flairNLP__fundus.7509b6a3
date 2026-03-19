@@ -897,7 +897,6 @@ def determine_bounds(
     # upper_boundary_node present, as well as removing excess ones.
     upper_boundary_nodes = [upper_boundary_selector(dom.root)[0]]
     paragraph_nodes = paragraph_selector(dom.root)
-    lower_boundary_nodes = lower_boundary_selector(dom.root) if lower_boundary_selector else []
 
     sorted_indices = get_sorted_indices(upper_boundary_nodes + paragraph_nodes + lower_boundary_nodes)
 
