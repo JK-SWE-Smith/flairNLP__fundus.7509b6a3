@@ -403,32 +403,7 @@ class CrawlerBase(ABC):
 
         try:
             with Timeout(seconds=timeout, silent=True, callback=callback, disable=timeout <= 0) as timer:
-                for article in self._build_article_iterator(
-                    tuple(fitting_publishers),
-                    error_handling,
-                    build_extraction_filter(),
-                    url_filter,
-                    language_filter,
-                    skip_publishers_disallowing_training,
-                ):
-                    if max_articles_per_publisher and article_count[article.publisher] == max_articles_per_publisher:
-                        if (isinstance(self, Crawler) and self.threading) and not __EVENTS__.is_event_set(
-                            "stop", article.publisher
-                        ):
-                            __EVENTS__.set_event("stop", article.publisher)
-                        if sum(article_count.values()) == len(self.publishers) * max_articles_per_publisher:
-                            break
-                        continue
-                    timer.reset()
-                    url_without_query_parameters = remove_query_parameters_from_url(article.html.responded_url)
-                    if not only_unique or url_without_query_parameters not in response_cache:
-                        response_cache.add(url_without_query_parameters)
-                        article_count[article.publisher] += 1
-                        if save_to_file:
-                            crawled_articles[article.publisher].append(article)
-                        yield article
-                    if sum(article_count.values()) == max_articles:
-                        break
+                pass
         finally:
             session_handler.close_current_session()
             __EVENTS__.reset()
@@ -443,7 +418,7 @@ class CrawlerBase(ABC):
                     )
 
 
-class Crawler(CrawlerBase):
+class Crawler():
     def __init__(
         self,
         *publishers: PublisherType,
