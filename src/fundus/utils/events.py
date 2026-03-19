@@ -247,15 +247,15 @@ class EventDict:
         """
         with self._lock:
             if event is None:
-                for ident, events in self._events.items():
-                    for name in events:
-                        self.clear_event(name, ident)
-            else:
                 if event in self._futures:
                     self._futures.remove(event)
 
                 for ident in self._events:
                     self.clear_event(event, ident)
+            else:
+                for ident, events in self._events.items():
+                    for name in events:
+                        self.clear_event(name, ident)
 
     def is_event_set(self, event: str, key: Union[int, str, None] = None) -> bool:
         """
