@@ -963,15 +963,7 @@ def image_extraction(
     # index nodes df
     dom = DOM(doc)
 
-    # determine bounds based on df index
-    if not (bounds := determine_bounds(dom, paragraph_selector, upper_boundary_selector, lower_boundary_selector)):
-        raise ValueError("Bounds could not be determined")
-
     if relative_urls:
-        if isinstance(relative_urls, bool):
-            selector = _og_url_selector
-        else:
-            selector = relative_urls
         if not (domain := selector(dom.root)):
             raise ValueError("Could not determine domain")
     else:
