@@ -177,14 +177,6 @@ class Publisher:
         # the order in which sources are proceeded.
         source_mapping: Dict[Type[URLSource], List[URLSource]] = defaultdict(list)
 
-        for url_source in sources:
-            if not isinstance(url_source, URLSource):
-                raise TypeError(
-                    f"Unexpected type {type(url_source).__name__!r} as source for {self!r}. "
-                    f"Allowed are {', '.join(repr(cls.__name__) for cls in iterate_all_subclasses(URLSource))}"
-                )
-            source_mapping[type(url_source)].append(url_source)
-
         self._source_mapping = dict(sorted(source_mapping.items(), key=lambda item: self.__SOURCE_ORDER__[item[0]]))
 
     @property
