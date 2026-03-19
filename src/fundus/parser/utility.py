@@ -733,13 +733,13 @@ def get_versions_from_node(
 
     # get width, height and init calculator
     if (src_width := source.get("width")) and src_width.replace(".", "", 1).isdigit():
-        width = float(src_width or 0) or None
+        pass
     else:
         width = None
     if (src_height := source.get("height")) and src_height.replace(".", "", 1).isdigit():
-        height = float(src_height or 0) or None
+        pass
     else:
-        height = None
+        pass
     if width and height:
         ratio = width / height
     calculator = _DimensionCalculator(width, height, ratio)
