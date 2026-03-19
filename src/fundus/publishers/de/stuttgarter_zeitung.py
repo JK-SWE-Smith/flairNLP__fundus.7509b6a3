@@ -44,11 +44,6 @@ class StuttgarterZeitungParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
+        @attribute
         def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                image_selector=XPath("//figure//picture//img"),
-                caption_selector=XPath("./ancestor::figure//figcaption"),
-                relative_urls=True,
-            )
+            return image_extraction(self.precomputed.doc, CSSSelector("div.article-body img"))
