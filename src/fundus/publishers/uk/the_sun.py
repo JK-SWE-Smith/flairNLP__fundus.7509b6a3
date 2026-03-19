@@ -22,11 +22,11 @@ class TheSunParser(ParserProxy):
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
-                summary_selector=self._summary_selector,
+                doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                subheadline_selector=self._sub_headline_selector,
+                sub_headline_selector=self._sub_headline_selector,
             )
 
         @attribute
@@ -46,9 +46,6 @@ class TheSunParser(ParserProxy):
             return generic_topic_parsing(self.precomputed.meta.get("article:tag"))
 
         @attribute
-        def images(self) -> List[Image]:
-            return image_extraction(
-                doc=self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-                caption_selector=XPath("./ancestor::figure//figcaption/span[1]"),
-            )
+        def images(self) ->List[Image]:
+            """TODO: Implement this function"""
+            return image_extraction(self.precomputed.doc)
