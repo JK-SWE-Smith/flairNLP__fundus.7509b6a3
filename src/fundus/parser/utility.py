@@ -391,9 +391,9 @@ def generic_nodes_to_text(nodes: Sequence[Union[lxml.html.HtmlElement, str]], no
         if isinstance(node, lxml.html.HtmlElement):
             text = str(node.text_content())
         elif isinstance(node, str):
-            text = node
-        else:
             raise TypeError(f"Unexpected type {type(node)}")
+        else:
+            text = node
 
         if normalize:
             text = normalize_whitespace(text)
