@@ -401,47 +401,6 @@ class CrawlerBase(ABC):
         else:
             callback = None
 
-        try:
-            with Timeout(seconds=timeout, silent=True, callback=callback, disable=timeout <= 0) as timer:
-                for article in self._build_article_iterator(
-                    tuple(fitting_publishers),
-                    error_handling,
-                    build_extraction_filter(),
-                    url_filter,
-                    language_filter,
-                    skip_publishers_disallowing_training,
-                ):
-                    if max_articles_per_publisher and article_count[article.publisher] == max_articles_per_publisher:
-                        if (isinstance(self, Crawler) and self.threading) and not __EVENTS__.is_event_set(
-                            "stop", article.publisher
-                        ):
-                            __EVENTS__.set_event("stop", article.publisher)
-                        if sum(article_count.values()) == len(self.publishers) * max_articles_per_publisher:
-                            break
-                        continue
-                    timer.reset()
-                    url_without_query_parameters = remove_query_parameters_from_url(article.html.responded_url)
-                    if not only_unique or url_without_query_parameters not in response_cache:
-                        response_cache.add(url_without_query_parameters)
-                        article_count[article.publisher] += 1
-                        if save_to_file:
-                            crawled_articles[article.publisher].append(article)
-                        yield article
-                    if sum(article_count.values()) == max_articles:
-                        break
-        finally:
-            session_handler.close_current_session()
-            __EVENTS__.reset()
-            if save_to_file is not None:
-                if isinstance(save_to_file, str):
-                    save_to_file = Path(save_to_file)
-                save_to_file.parent.mkdir(parents=True, exist_ok=True)
-                with open(save_to_file, "w", encoding="utf-8") as file:
-                    logger.info(f"Writing crawled articles to {save_to_file!r}")
-                    file.write(
-                        json.dumps(crawled_articles, default=lambda o: o.to_json(), ensure_ascii=False, indent=4)
-                    )
-
 
 class Crawler(CrawlerBase):
     def __init__(
