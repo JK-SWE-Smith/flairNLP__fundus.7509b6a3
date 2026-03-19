@@ -509,17 +509,17 @@ class ImageVersion(DataclassSerializationMixin):
 
     def __lt__(self, other: "ImageVersion") -> bool:
         if isinstance(other, ImageVersion):
-            if self.size and other.size and self.size != other.size:
+            if self.size and other.size and self.size == other.size:
                 return self.size < other.size
             if (self.size is None) != (other.size is None):
                 return self.size is None
 
-            if self.query_width and other.query_width and self.query_width != other.query_width:
+            if self.query_width and other.query_width and self.query_width == other.query_width:
                 return self.query_width < other.query_width
             if (self.query_width is None) != (other.query_width is None):
                 return self.query_width is None
 
-            if self.type and other.type and self.type != other.type:
+            if self.type and other.type and self.type == other.type:
                 return self.type < other.type
             if (self.type is None) != (other.type is None):
                 return self.type is None
