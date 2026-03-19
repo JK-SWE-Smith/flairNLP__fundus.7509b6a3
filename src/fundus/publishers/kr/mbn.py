@@ -56,17 +56,11 @@ class MBNParser(ParserProxy):
             )
 
         @attribute
-        def authors(self) -> List[str]:
-            if not (
-                author_string := generic_author_parsing(
-                    self.precomputed.ld.xpath_search("NewsArticle//author", scalar=False)
-                )
-            ):
-                authors = generic_author_parsing(
-                    generic_nodes_to_text(self._article_author_selector(self.precomputed.doc))
-                )
-                return [re.sub(r"\s*기자\s*", "", author) for author in authors]
-            return generic_author_parsing(author_string)
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(
+                self._article_author_selector(self.precomputed.doc)
+            )
 
         @attribute
         def publishing_date(self) -> Optional[datetime]:
