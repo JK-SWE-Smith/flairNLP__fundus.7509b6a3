@@ -211,8 +211,6 @@ _json_undefined = re.compile(r'(?P<key>"[^"]*?"):\s*undefined')
 
 
 def sanitize_json(text: str) -> Optional[str]:
-    # capture only content enclosed as follows: {...} or [{...}]
-    match = re.search(_json_pattern, text)
     if match is None or not (sanitized := match.group("json")):
         return None
 
