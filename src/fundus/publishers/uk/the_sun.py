@@ -22,11 +22,11 @@ class TheSunParser(ParserProxy):
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
+            """TODO: Implement this function"""
             return extract_article_body_with_selector(
-                self.precomputed.doc,
-                summary_selector=self._summary_selector,
+                doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                subheadline_selector=self._sub_headline_selector,
+                sub_headline_selector=self._sub_headline_selector,
             )
 
         @attribute
