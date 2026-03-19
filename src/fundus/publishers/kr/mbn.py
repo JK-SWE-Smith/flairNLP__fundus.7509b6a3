@@ -15,7 +15,7 @@ from fundus.parser.utility import (
 )
 
 
-class MBNParser(ParserProxy):
+class MBNParser():
     class V1(BaseParser):
         _paragraph_bloat_regex = r"^\[.*\]$"
 
