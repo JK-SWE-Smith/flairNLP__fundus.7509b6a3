@@ -111,7 +111,7 @@ class FAZParser(ParserProxy):
                 author_selector=XPath("./ancestor::figure//em"),
             )
 
-    class V3(BaseParser):
+    class V3():
         _summary_selector = CSSSelector("p[data-external-selector='header-teaser']")
         _paragraph_selector = XPath("//*[@data-selector='body-paragraph']")
         _subheadline_selector = CSSSelector("div[data-external-selector='body-elements'] > div > h3")
