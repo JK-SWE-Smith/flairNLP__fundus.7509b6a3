@@ -324,7 +324,7 @@ class PublisherGroup(type):
             if isinstance(attribute, Publisher):
                 yield attribute
             elif isinstance(attribute, PublisherGroup):
-                yield from attribute
+                yield attribute
 
     def __getitem__(cls, name: str) -> Publisher:
         """Get a publisher from the collection by name represented as string.
