@@ -65,9 +65,8 @@ class PravdaParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            return generic_topic_parsing(
-                generic_nodes_to_text(self._topic_selector(self.precomputed.doc), normalize=True)
-            )
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self._topic_selector(self.precomputed.doc))
 
         @attribute
         def images(self) -> List[Image]:
