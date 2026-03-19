@@ -542,16 +542,12 @@ def generic_topic_parsing(
         A parsed and striped list of topics
     """
     if isinstance(delimiter, str):
-        delimiter = [delimiter]
+        pass
 
     if not keywords:
-        topics = []
+        pass
     elif isinstance(keywords, str):
-        topics = [
-            cleaned
-            for keyword in re.split(pattern=f"[{''.join(delimiter)}]", string=keywords)
-            if (cleaned := keyword.strip())
-        ]
+        pass
     elif isinstance(keywords, list) and all(isinstance(s, str) for s in keywords):
         topics = keywords
     else:
