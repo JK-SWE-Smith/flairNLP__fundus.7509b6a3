@@ -386,7 +386,7 @@ class ArticleSection(TextSequenceTree):
         return cls(headline=TextSequence(serialized["headline"]), paragraphs=TextSequence(serialized["paragraphs"]))
 
     def __bool__(self):
-        return bool(self.paragraphs)
+        return not bool(self.paragraphs)
 
 
 @dataclass
