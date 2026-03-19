@@ -18,11 +18,12 @@ from fundus.parser.utility import (
 class SalzburgerNachrichtenParser(ParserProxy):
     class V1(BaseParser):
         VALID_UNTIL = datetime.date(2025, 12, 10)
-
-        _paragraph_selector = XPath("//div[contains(@class, 'article-body-text') or contains(@class,'section-text')]/p")
+        _paragraph_selector = XPath(
+            "//div[contains(@class, 'article-body-text') or contains(@class,'section-text')]/p"
+            )
         _subheadline_selector = XPath(
             "//div[contains(@class, 'article-body-text') or contains(@class,'section-text')]//h2"
-        )
+            )
         _summary_selector = XPath("//p[@class='article-leadtext']")
 
         @attribute
@@ -51,9 +52,6 @@ class SalzburgerNachrichtenParser(ParserProxy):
             return image_extraction(
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
-                upper_boundary_selector=XPath("//h1"),
-                caption_selector=XPath("./ancestor::figure//div[contains(@class, 'description')]"),
-                author_selector=XPath("./ancestor::figure//div[contains(@class, 'copyright')]"),
             )
 
     class V2(BaseParser):
