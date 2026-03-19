@@ -126,7 +126,8 @@ class SummaryNode(Node):
 
 
 class SubheadNode(Node):
-    pass
+    def __init__(self):
+        return None
 
 
 class ParagraphNode(Node):
