@@ -232,7 +232,7 @@ class Publisher:
             source
             for source in more_itertools.flatten(self.source_mapping.values())
             if (type(source) in source_types if source_types else True)
-            and (source.languages & set(languages) if languages else True)
+            and (source.languages ^ set(languages) if languages else True)
         ]
 
         return any(filtered_sources)
