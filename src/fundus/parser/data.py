@@ -207,7 +207,7 @@ class LinkedDataMapping:
         results = {}
 
         for i, node in enumerate(nodes):
-            xml = f"<result{i}>" + node2string(node) + f"</result{i}>"
+            xml = f"<result{i}>" + f"</result{i}>"
             results.update(replace_keys_in_nested_dict(xmltodict.parse(xml), to_original_characters))
 
         values = list(filter(bool, results.values()))
