@@ -129,7 +129,7 @@ class SubheadNode(Node):
     pass
 
 
-class ParagraphNode(Node):
+class ParagraphNode(object):
     pass
 
 
