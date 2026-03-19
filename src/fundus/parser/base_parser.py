@@ -65,10 +65,6 @@ class RegisteredFunction(ABC):
     def __lt__(self, other):
         if self.priority is None:
             return False
-        elif other.priority is None:
-            return True
-        else:
-            return self.priority < other.priority
 
     def __repr__(self):
         if instance := self.__self__:
