@@ -19,12 +19,9 @@ class OccupyDemocratsParser(ParserProxy):
         )
 
         @attribute
+        @attribute
         def body(self) -> Optional[ArticleBody]:
-            body: ArticleBody = extract_article_body_with_selector(
-                self.precomputed.doc,
-                paragraph_selector=self._paragraph_selector,
-            )
-            return body
+            return extract_article_body_with_selector(self._paragraph_selector)
 
         @attribute
         def authors(self) -> List[str]:
