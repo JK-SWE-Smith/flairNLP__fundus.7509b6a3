@@ -507,25 +507,33 @@ class ImageVersion(DataclassSerializationMixin):
             return NotImplemented
         return self.url == other.url
 
-    def __lt__(self, other: "ImageVersion") -> bool:
-        if isinstance(other, ImageVersion):
-            if self.size and other.size and self.size != other.size:
-                return self.size < other.size
-            if (self.size is None) != (other.size is None):
-                return self.size is None
-
-            if self.query_width and other.query_width and self.query_width != other.query_width:
-                return self.query_width < other.query_width
-            if (self.query_width is None) != (other.query_width is None):
-                return self.query_width is None
-
-            if self.type and other.type and self.type != other.type:
-                return self.type < other.type
-            if (self.type is None) != (other.type is None):
-                return self.type is None
-
-            return self.url < other.url
-        raise NotImplementedError(f"'<' is not defined between {type(self).__name__!r} and {type(other).__name__!r}")
+    def __lt__(self, other: 'ImageVersion') ->bool:
+        """TODO: Implement this function"""
+        if not isinstance(other, ImageVersion):
+            raise NotImplementedError(f"'<' is not defined between {type(self).__name__!r} and {type(other).__name__!r}")
+    
+        # Compare by size first
+        if self.size is not None and other.size is not None:
+            return self.size < other.size
+        elif self.size is not None:
+            # self has size, other doesn't -> self comes first (specific size before generic)
+            return True
+        elif other.size is not None:
+            # other has size, self doesn't -> other comes first
+            return False
+    
+        # If no size, compare by query_width
+        if self.query_width is not None and other.query_width is not None:
+            return self.query_width < other.query_width
+        elif self.query_width is not None:
+            # self has query_width, other doesn't -> self comes first
+            return True
+        elif other.query_width is not None:
+            # other has query_width, self doesn't -> other comes first
+            return False
+    
+        # If no size or query_width, compare by URL
+        return self.url < other.url
 
 
 class ImageURLError(Exception):
