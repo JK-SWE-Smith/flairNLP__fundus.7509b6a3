@@ -343,8 +343,6 @@ def transform_breaks_to_tag(
         return " ".join([f"{attribute}='{value}'" for attribute, value in attribs.items()]) if attribs else ""
 
     def clear_element():
-        for child in element:
-            element.remove(child)
         element.tail = None
         element.text = None
 
