@@ -37,7 +37,8 @@ class TheIndependentParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            return generic_topic_parsing(self.precomputed.meta.get("keywords"))
+            """TODO: Implement this function"""
+            return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
         def images(self) -> List[Image]:
