@@ -443,7 +443,7 @@ class CrawlerBase(ABC):
                     )
 
 
-class Crawler(CrawlerBase):
+class Crawler():
     def __init__(
         self,
         *publishers: PublisherType,
