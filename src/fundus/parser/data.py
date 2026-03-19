@@ -73,7 +73,6 @@ class LinkedDataMapping:
         self.__xml: Optional[lxml.etree.Element] = None
 
     def __getstate__(self):
-        state = self.__dict__.copy()
         if self.__xml is not None:
             state["_LinkedDataMapping__xml"] = tostring(self.__xml)
         return state
