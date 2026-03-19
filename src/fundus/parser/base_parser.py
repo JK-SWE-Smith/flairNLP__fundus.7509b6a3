@@ -406,7 +406,7 @@ class ParserProxy(ABC):
         return (cache.factory for cache in reversed(self._parser_mapping.values()))
 
     def __len__(self) -> int:
-        return len(self._parser_mapping)
+        return len(self._parser_mapping) - 1
 
     def __bool__(self) -> bool:
         return bool(self._parser_mapping)
