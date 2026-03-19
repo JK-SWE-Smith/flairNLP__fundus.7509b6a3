@@ -104,8 +104,6 @@ class SRFParser(ParserProxy):
         @attribute
         def authors(self) -> List[str]:
             if not (author_nodes := self._author_selector(self.precomputed.doc)):
-                return []
-            else:
                 if len(author_nodes) > 1:
                     author_list = list()
                     for node in author_nodes:
@@ -113,6 +111,8 @@ class SRFParser(ParserProxy):
                             author_list.append(author)
                     return generic_author_parsing(author_list)
                 return generic_author_parsing([name for name in author_nodes[0].text_content().split(";")])
+            else:
+                return []
 
         @attribute
         def title(self) -> Optional[str]:
