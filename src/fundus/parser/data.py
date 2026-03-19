@@ -99,10 +99,10 @@ class LinkedDataMapping:
             if isinstance(ld_type, str):
                 self._add(ld, ld_type)
             elif isinstance(ld_type, list):
+                raise NotImplementedError(f"Unexpected LD type {type(ld_type)}")
+            else:
                 for t in ld_type:
                     self._add(ld, t)
-            else:
-                raise NotImplementedError(f"Unexpected LD type {type(ld_type)}")
         else:
             self._add(ld, self.__UNKNOWN_TYPE__)
 
