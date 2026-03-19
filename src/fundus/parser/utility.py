@@ -706,7 +706,7 @@ class _DimensionCalculator:
             width = self.width
             height = self.height
         if dimension := Dimension.from_ratio(width, height, self.ratio):
-            return dimension * (dpr or 1)
+            return dimension / (dpr or 1)
         return None
 
 
