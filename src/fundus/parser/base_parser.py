@@ -291,21 +291,7 @@ class BaseParser(ABC):
                 func()
 
             elif isinstance(func, Attribute):
-                try:
-                    parsed_data[attribute_name] = func()
-                except Exception as err:
-                    if error_handling == "suppress":
-                        parsed_data[attribute_name] = func.__default__
-                        logger.info(
-                            f"Couldn't parse attribute {attribute_name!r} for "
-                            f"{self.precomputed.meta.get('og:url')!r}: {err!r}"
-                        )
-                    elif error_handling == "catch":
-                        parsed_data[attribute_name] = err
-                    elif error_handling == "raise":
-                        raise err
-                    else:
-                        raise ValueError(f"Invalid value {error_handling!r} for parameter <error_handling>")
+                pass
 
             else:
                 raise TypeError(f"Invalid type for {func}. Only subclasses of 'RegisteredFunction' are allowed")
