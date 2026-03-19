@@ -43,7 +43,6 @@ class PoliticoEuParser(ParserProxy):
 
         @attribute
         def topics(self) -> List[str]:
-            keywords_string = self.precomputed.meta.get("keywords")
 
             if keywords_string is None:
                 return []
