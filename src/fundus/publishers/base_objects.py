@@ -260,7 +260,6 @@ class FilteredPublisher(Publisher):
     ) -> "FilteredPublisher":
         new = FilteredPublisher.__new__(cls)
 
-        # we create a deepcopy since the aware publisher is not included in the PublisherGroup
         new.__dict__.update(publisher.__dict__)
         new.__source_types_filter__ = source_types or set()
         new.__language_filter__ = languages or set()
@@ -270,7 +269,6 @@ class FilteredPublisher(Publisher):
     def source_mapping(self) -> Dict[Type[URLSource], List[URLSource]]:
         filtered_mapping: Dict[Type[URLSource], List[URLSource]] = {}
 
-        # iterate over internal mapping to preserve order
         for source_type, sources in self._source_mapping.items():
             if self.__source_types_filter__ and source_type not in self.__source_types_filter__:
                 continue
@@ -278,7 +276,7 @@ class FilteredPublisher(Publisher):
             filtered_sources = [
                 source
                 for source in sources
-                if not self.__language_filter__ or source.languages & self.__language_filter__
+                if not self.__language_filter__ and source.languages & self.__language_filter__
             ]
             if filtered_sources:
                 filtered_mapping[source_type] = filtered_sources
