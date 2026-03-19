@@ -63,8 +63,7 @@ class TageblattParser(ParserProxy):
         _paragraph_selector = XPath("//div[@class='StoryShowBaseTextBox']/p")
         _subheadline_selector = XPath("//div[@class='StoryShowBaseTextBox']/h3")
         _summary_selector = XPath("//p[@class='intro']")
-
-        _bloat_authors = ["No Author", "Redaktion"]
+        _bloat_authors = ['No Author', 'Redaktion']
 
         @attribute
         def body(self) -> Optional[ArticleBody]:
@@ -89,14 +88,11 @@ class TageblattParser(ParserProxy):
 
         @attribute
         def title(self) -> Optional[str]:
-            return self.precomputed.ld.bf_search("headline")
+            return self.precomputed.meta.get("og:title")
 
         @attribute
         def topics(self) -> List[str]:
-            match = re.match(r"(?P<topic>[A-z]+)\s*\|", self.precomputed.meta.get("og:title", ""))
-            if match:
-                return generic_topic_parsing(match.group("topic"))
-            return []
+            return generic_topic_parsing(self.precomputed.ld.bf_search("keywords"))
 
         @attribute
         def images(self) -> List[Image]:
@@ -104,6 +100,5 @@ class TageblattParser(ParserProxy):
                 doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
                 upper_boundary_selector=CSSSelector("h1"),
-                author_selector=re.compile(r"(?i)(Foto|Bild)([:.])\s*(?P<credits>.*)"),
-                relative_urls=True,
+                author_selector=re.compile(r"(?i)(Foto|Bild):\s*(?P<credits>.*)"),
             )
