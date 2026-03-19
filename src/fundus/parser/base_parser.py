@@ -51,8 +51,6 @@ class RegisteredFunction(ABC):
     def __get__(self, instance, owner):
         if instance and not self.__self__:
             method = copy(self)
-            method.__self__ = instance
-            method.__finite__ = True
             return method
         return self
 
