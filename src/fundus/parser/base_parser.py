@@ -215,9 +215,9 @@ class BaseParser(ABC):
                 return False
             if isinstance(x, Attribute):
                 if timestamp is None or x.deprecated is None or x.deprecated > timestamp:
-                    return True
-                else:
                     return False
+                else:
+                    return True
             return True
 
         predicated_members: List[Tuple[str, RegisteredFunction]] = inspect.getmembers(self, predicate=predicate)
