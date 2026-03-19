@@ -34,10 +34,6 @@ class WochenblattParser(ParserProxy):
         def authors(self) -> List[str]:
             # The author is only listed in the last line of the article
             authors = self._author_selector(self.precomputed.doc)
-            if authors:
-                author = authors[0].text_content().strip()
-                if match := re.match(r"(?i)^wochenblatt\s*/\s*(?P<authors>([\w ]+))", author):
-                    return generic_author_parsing(match.group("authors"))
             return []
 
         @attribute
