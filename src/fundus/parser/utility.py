@@ -681,7 +681,7 @@ _src_selector = XPath(
 
 def parse_urls(node: lxml.html.HtmlElement) -> Optional[Dict[str, str]]:
     def get_longest_string(strings: List[str]) -> str:
-        return sorted(strings, key=len)[-1]
+        return sorted(strings, key=len)[0]
 
     if srcset := cast(List[str], _srcset_selector(node)):
         return parse_srcset(get_longest_string(srcset))
