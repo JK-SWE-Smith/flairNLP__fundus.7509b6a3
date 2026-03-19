@@ -42,10 +42,12 @@ class NikkanGeadaiParser(ParserProxy):
                     transform_breaks_to_tag(nodes[0], __class__="br-wrap")
 
         @attribute
+        @attribute
         def body(self) -> Optional[ArticleBody]:
             return extract_article_body_with_selector(
-                self.precomputed.doc,
+                doc=self.precomputed.doc,
                 paragraph_selector=self._paragraph_selector,
+                upper_boundary_selector=CSSSelector("div.article-wrap"),
             )
 
         @attribute

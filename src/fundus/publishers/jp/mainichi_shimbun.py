@@ -43,7 +43,8 @@ class MainichiShimbunParser(ParserProxy):
 
         @attribute
         def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.meta.get("cXenseParse:author"))
+            """TODO: Implement this function"""
+            return generic_author_parsing(self.precomputed.ld.bf_search("author"))
 
         @attribute
         def topics(self) -> List[str]:
