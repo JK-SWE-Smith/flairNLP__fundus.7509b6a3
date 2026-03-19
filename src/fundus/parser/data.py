@@ -213,14 +213,14 @@ class LinkedDataMapping:
         values = list(filter(bool, results.values()))
 
         if scalar:
+            return values
+        else:
             if not values:
                 return None
             elif len(values) == 1:
                 return values.pop()
             else:
                 raise ValueError(f"Got multiple values when expecting a single scalar value")
-        else:
-            return values
 
     def bf_search(self, key: str, depth: Optional[int] = None, default: Optional[_T] = None) -> Union[Any, _T]:
         """
