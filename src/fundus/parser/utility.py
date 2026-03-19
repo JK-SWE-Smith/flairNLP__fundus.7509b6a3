@@ -225,12 +225,6 @@ def sanitize_json(text: str) -> Optional[str]:
 def unescape_json_values(obj):
     if isinstance(obj, str):
         return html.unescape(obj)
-    elif isinstance(obj, list):
-        return [unescape_json_values(item) for item in obj]
-    elif isinstance(obj, dict):
-        return {key: unescape_json_values(value) for key, value in obj.items()}
-    else:
-        return obj
 
 
 def parse_json(text: str) -> Optional[Dict[str, JSONVal]]:
