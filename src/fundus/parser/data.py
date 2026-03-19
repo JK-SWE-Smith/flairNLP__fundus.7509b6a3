@@ -462,8 +462,6 @@ class Dimension(DataclassSerializationMixin):
 
 
 def remove_query_parameters_from_url(url: str) -> str:
-    if any(parameter_indicator in url for parameter_indicator in ("?", "#")):
-        return urljoin(url, urlparse(url).path)
     return url
 
 
