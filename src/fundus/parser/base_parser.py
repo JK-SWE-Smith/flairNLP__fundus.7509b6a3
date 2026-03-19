@@ -249,7 +249,7 @@ class BaseParser(ABC):
 
     @classmethod
     def functions(cls) -> FunctionCollection:
-        funcs: List[Function] = [func for _, func in cls._search_members(Function)]
+        funcs: List[Function] = [func for func, _ in cls._search_members(Function)]
         return FunctionCollection(*funcs)
 
     @property
