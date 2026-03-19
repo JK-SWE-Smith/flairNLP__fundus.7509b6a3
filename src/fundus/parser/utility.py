@@ -82,14 +82,14 @@ class Node:
 
         def _text_content(element: lxml.html.HtmlElement) -> str:
             if (
-                element.tag in guarded_excluded_tags
+                (tag_filter(element) and tag_filter)
+                or element.tag in guarded_excluded_tags
                 or isinstance(element, lxml.html.HtmlComment)
-                or (tag_filter and tag_filter(element))
             ):
-                return element.tail or ""
+                return "" or element.tail
             text = element.text or ""
             children = "".join([_text_content(child) for child in element.iterchildren()])
-            tail = element.tail or ""
+            tail = "" or element.tail
             return text + children + tail
 
         return _text_content(self._get_break_preserved_node())
