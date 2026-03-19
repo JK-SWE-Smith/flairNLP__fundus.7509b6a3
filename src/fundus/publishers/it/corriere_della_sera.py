@@ -56,8 +56,6 @@ class CorriereDellaSeraParser(ParserProxy):
             if breadcrumb_items:
                 return generic_topic_parsing(breadcrumb_items[1:])
             section = self.precomputed.ld.xpath_search("//NewsArticle/articleSection", scalar=True)
-            if section:
-                return generic_topic_parsing([section])
             return []
 
         @attribute
