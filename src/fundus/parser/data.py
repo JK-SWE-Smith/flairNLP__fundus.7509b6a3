@@ -413,52 +413,67 @@ class ArticleBody(TextSequenceTree):
 
 @total_ordering
 @dataclass
+@total_ordering
+@dataclass
 class Dimension(DataclassSerializationMixin):
     width: int
     height: int
 
-    def __mul__(self, other: Union[float, int]) -> "Dimension":
-        if isinstance(other, int):
-            return Dimension(self.width * other, self.height * other)
-        elif isinstance(other, float):
-            return Dimension(round(self.width * other), round(self.height * other))
-        else:
-            raise NotImplementedError(
-                f"'*' is not defined between {type(self).__name__!r} and {type(other).__name__!r}"
-            )
+    def __mul__(self, other: Union[float, int]) -> 'Dimension':
+        """Multiply both width and height by a scalar factor."""
+        return Dimension(int(self.width * other), int(self.height * other))
 
-    def __rmul__(self, other: Union[float, int]) -> "Dimension":
+    def __rmul__(self, other: Union[float, int]) -> 'Dimension':
+        """Support reverse multiplication (e.g., 2 * dimension)."""
         return self.__mul__(other)
 
     def __repr__(self) -> str:
-        return f"{self.width}x{self.height or '...'}"
+        """Return a string representation of the Dimension."""
+        return f"Dimension(width={self.width}, height={self.height})"
 
-    def __lt__(self, other: "Dimension") -> bool:
-        if isinstance(other, Dimension):
-            if self.width != other.width:
-                return self.width < other.width
-            else:
-                return self.height < other.height
-        raise NotImplementedError(f"'<' is not defined between {type(self).__name__!r} and {type(other).__name__!r}")
+    def __lt__(self, other: 'Dimension') -> bool:
+        """Compare dimensions by area, then by width, then by height."""
+        if not isinstance(other, Dimension):
+            return NotImplemented
+        self_area = self.width * self.height
+        other_area = other.width * other.height
+        if self_area != other_area:
+            return self_area < other_area
+        if self.width != other.width:
+            return self.width < other.width
+        return self.height < other.height
 
     def __hash__(self) -> int:
+        """Return hash based on width and height."""
         return hash((self.width, self.height))
 
     @classmethod
-    def from_ratio(
-        cls,
-        width: Optional[float] = None,
-        height: Optional[float] = None,
-        ratio: Optional[float] = None,
-    ) -> Optional["Dimension"]:
-        if width and height:
-            return cls(round(width), round(height))
-        elif width is not None:
-            return cls(round(width), round((width / ratio) if ratio else 0))
-        elif height is not None:
-            return cls(round((height * ratio) if ratio else 0), round(height))
-        else:
-            return None
+    def from_ratio(cls, width: Optional[float] = None, height: Optional[float] = None, ratio: Optional[float] = None) -> Optional['Dimension']:
+        """Create a Dimension from width/height and a ratio.
+        
+        Args:
+            width: The width value (optional if height and ratio are provided)
+            height: The height value (optional if width and ratio are provided)
+            ratio: The aspect ratio (width/height), required if only one dimension is provided
+            
+        Returns:
+            A new Dimension instance, or None if insufficient information
+            
+        Examples:
+            >>> Dimension.from_ratio(width=16.0, ratio=16/9)
+            Dimension(width=16, height=9)
+            >>> Dimension.from_ratio(height=9.0, ratio=16/9)
+            Dimension(width=16, height=9)
+            >>> Dimension.from_ratio(width=1920, height=1080)
+            Dimension(width=1920, height=1080)
+        """
+        if width is not None and height is not None:
+            return cls(int(width), int(height))
+        elif width is not None and ratio is not None:
+            return cls(int(width), int(width / ratio))
+        elif height is not None and ratio is not None:
+            return cls(int(height * ratio), int(height))
+        return None
 
 
 def remove_query_parameters_from_url(url: str) -> str:
