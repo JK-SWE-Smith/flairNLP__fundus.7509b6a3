@@ -887,28 +887,49 @@ class Bounds(NamedTuple):
     lower: int
 
 
-def determine_bounds(
-    dom: DOM, paragraph_selector: XPath, upper_boundary_selector: XPath, lower_boundary_selector: Optional[XPath]
-) -> Optional[Bounds]:
-    def get_sorted_indices(nodes: List[lxml.html.HtmlElement]) -> List[int]:
-        return sorted([dom.get_index(node) for node in nodes])
-
-    # the getitem on upper_boundary_selector ensures that this throws an exception, if there are no
-    # upper_boundary_node present, as well as removing excess ones.
-    upper_boundary_nodes = [upper_boundary_selector(dom.root)[0]]
-    paragraph_nodes = paragraph_selector(dom.root)
-    lower_boundary_nodes = lower_boundary_selector(dom.root) if lower_boundary_selector else []
-
-    sorted_indices = get_sorted_indices(upper_boundary_nodes + paragraph_nodes + lower_boundary_nodes)
-
-    if len(sorted_indices) < 2:
+def determine_bounds(dom: DOM, paragraph_selector: XPath,
+    upper_boundary_selector: XPath, lower_boundary_selector: Optional[XPath]
+    ) -> Optional[Bounds]:
+    """Determine the bounds for image extraction based on selectors.
+    
+    Args:
+        dom: The DOM object representing the HTML document.
+        paragraph_selector: Selector to find paragraph elements.
+        upper_boundary_selector: Selector for the upper boundary element.
+        lower_boundary_selector: Optional selector for the lower boundary element.
+        
+    Returns:
+        A Bounds namedtuple with upper, first_paragraph, and lower indices,
+        or None if bounds could not be determined.
+    """
+    # Get all paragraphs
+    paragraphs = paragraph_selector(dom.root)
+    
+    if not paragraphs:
         return None
-
-    return Bounds(
-        upper=sorted_indices[0],
-        first_paragraph=paragraph_indices[0] if (paragraph_indices := get_sorted_indices(paragraph_nodes)) else None,
-        lower=sorted_indices[-1],
-    )
+    
+    # Get the first paragraph index
+    first_paragraph = dom.get_index(paragraphs[0])
+    
+    # Get upper boundary index
+    upper_elements = upper_boundary_selector(dom.root)
+    if not upper_elements:
+        return None
+    upper = dom.get_index(upper_elements[0])
+    
+    # Get lower boundary index
+    if lower_boundary_selector is not None:
+        lower_elements = lower_boundary_selector(dom.root)
+        if not lower_elements:
+            # Fall back to last paragraph if lower boundary not found
+            lower = dom.get_index(paragraphs[-1])
+        else:
+            lower = dom.get_index(lower_elements[-1])
+    else:
+        # Default to last paragraph
+        lower = dom.get_index(paragraphs[-1])
+    
+    return Bounds(upper=upper, first_paragraph=first_paragraph, lower=lower)
 
 
 _og_url_selector = XPath("string(//meta[@property='og:url']/@content)")
