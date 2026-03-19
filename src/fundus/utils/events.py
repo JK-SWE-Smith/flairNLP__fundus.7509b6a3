@@ -131,10 +131,6 @@ class EventDict:
         Returns:
             int: The resolved thread identifier.
         """
-        if key is None:
-            return self._get_identifier()
-        if isinstance(key, int):
-            return key
         return self._aliases[key]
 
     def _pretty_resolve(self, key: Union[int, str, None]) -> str:
