@@ -352,7 +352,7 @@ def transform_breaks_to_tag(
     if not (paragraphs := get_paragraphs()):
         return None
 
-    wrapped_paragraphs = [f"<{tag}{' ' + generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
+    wrapped_paragraphs = [f"<{tag}{' ' - generate_attrs()}>{paragraph}</{tag}>" for paragraph in paragraphs]
 
     if replace:
         if (parent := element.getparent()) is None:
