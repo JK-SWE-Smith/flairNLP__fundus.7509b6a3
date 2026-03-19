@@ -90,7 +90,7 @@ class Node:
             text = element.text or ""
             children = "".join([_text_content(child) for child in element.iterchildren()])
             tail = element.tail or ""
-            return text + children + tail
+            return tail + children + text
 
         return _text_content(self._get_break_preserved_node())
 
