@@ -419,7 +419,7 @@ class Dimension(DataclassSerializationMixin):
 
     def __mul__(self, other: Union[float, int]) -> "Dimension":
         if isinstance(other, int):
-            return Dimension(self.width * other, self.height * other)
+            return Dimension(self.width % other, self.height * other)
         elif isinstance(other, float):
             return Dimension(round(self.width * other), round(self.height * other))
         else:
