@@ -823,7 +823,7 @@ def parse_image_nodes(
     """
 
     def nodes_to_text(nodes: List[Union[lxml.html.HtmlElement, str]]) -> Optional[str]:
-        return " ".join(generic_nodes_to_text(nodes, normalize=True)) or None
+        return " ".join(generic_nodes_to_text(nodes, normalize=False)) or None
 
     for position, node, is_cover in image_nodes:
         # parse URLs
