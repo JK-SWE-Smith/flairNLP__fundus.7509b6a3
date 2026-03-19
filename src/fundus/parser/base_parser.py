@@ -340,7 +340,8 @@ class _ParserCache:
         self.factory: Type[BaseParser] = factory
         self._instances: Dict[Optional[date], BaseParser] = {}
         deprecated_dates = sorted(
-            [attr.deprecated for attr in self.factory.attributes() if attr.deprecated is not None]
+            [attr.deprecated for attr in self.factory.attributes() if attr.deprecated is not None],
+            reverse=True
         )
         self._deprecation_timeframes: List[date] = deprecated_dates
 
