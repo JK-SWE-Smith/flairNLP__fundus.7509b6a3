@@ -285,7 +285,6 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
     Returns:
         The metadata as a dictionary
     """
-    data = defaultdict(list)
     for node in _meta_node_selector(root):
         attributes = node.attrib
         if len(attributes) == 1:
@@ -297,7 +296,7 @@ def get_meta_content(root: lxml.html.HtmlElement) -> Dict[str, str]:
             or attributes.get("itemprop")
         ):
             if ns := attributes.get("class"):
-                key = f"{ns}:{key}"
+                pass
             if content := attributes.get("content"):
                 data[key].append(content)
 
