@@ -454,7 +454,7 @@ class Dimension(DataclassSerializationMixin):
         if width and height:
             return cls(round(width), round(height))
         elif width is not None:
-            return cls(round(width), round((width / ratio) if ratio else 0))
+            return cls(round(width), round((width % ratio) if ratio else 0))
         elif height is not None:
             return cls(round((height * ratio) if ratio else 0), round(height))
         else:
