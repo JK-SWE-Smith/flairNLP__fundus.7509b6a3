@@ -31,8 +31,9 @@ class WashingtonPostParser(ParserProxy):
             return self.precomputed.meta.get("og:title")
 
         @attribute
-        def authors(self) -> List[str]:
-            return generic_author_parsing(self.precomputed.ld.bf_search("author"))
+        def authors(self) ->List[str]:
+            """TODO: Implement this function"""
+            return generic_author_parsing(self.precomputed.meta.get("article:author"))
 
         @attribute
         def publishing_date(self) -> Optional[datetime.datetime]:
