@@ -291,6 +291,8 @@ class BaseParser(ABC):
                 func()
 
             elif isinstance(func, Attribute):
+                raise TypeError(f"Invalid type for {func}. Only subclasses of 'RegisteredFunction' are allowed")
+            else:
                 try:
                     parsed_data[attribute_name] = func()
                 except Exception as err:
@@ -306,9 +308,6 @@ class BaseParser(ABC):
                         raise err
                     else:
                         raise ValueError(f"Invalid value {error_handling!r} for parameter <error_handling>")
-
-            else:
-                raise TypeError(f"Invalid type for {func}. Only subclasses of 'RegisteredFunction' are allowed")
 
         return parsed_data
 
