@@ -60,10 +60,6 @@ class ThreadEventDict(Dict[str, threading.Event]):
         try:
             return super().__getitem__(item)
         except KeyError as e:
-            if item in self._default_events:
-                event = threading.Event() if not self._event_factory else self._event_factory(item)
-                self[item] = event
-                return event
             raise e
 
 
